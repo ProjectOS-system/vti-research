@@ -1,4 +1,4 @@
-% Official VTI Research Technical Report VTI-RES-2026-05 (v1.0) | DOI: https://doi.org/10.5281/zenodo.24452824
+% Official VTI Research Technical Report VTI-RES-2026-05 (v2.0) | DOI (v1.0): https://doi.org/10.5281/zenodo.24688422
 \documentclass[10pt,twocolumn]{article}
 
 \usepackage[utf8]{inputenc}
@@ -25,7 +25,7 @@
 \author{%
   \textbf{Caio Gon\c{c}alves}\\
   \textit{Principal Investigator \& Chief Systems Architect, VTI Research (VTI, Brazil)}\\
-  \small Technical Paper ID: \texttt{VTI-RES-2026-05} (Edition \texttt{v1.0}) \quad|\quad DOI: \texttt{10.5281/zenodo.24452824} \quad|\quad \url{https://projectos-system.github.io/vti-research/}
+  \small Technical Paper ID: \texttt{VTI-RES-2026-05} (Edition \texttt{v2.0}) \quad|\quad DOI (\texttt{v1.0}): \texttt{10.5281/zenodo.24688422} \quad|\quad \url{https://projectos-system.github.io/vti-research/}
 }
 
 \date{November 2026}
@@ -36,66 +36,132 @@
 \maketitle
 
 \begin{abstract}
-\noindent Intermittent encryption (\emph{First-N} / \emph{skip-step}) ransomware destroys \texttt{[MS-VHDX]} headers, circular logs, and Block Allocation Tables (\texttt{BAT}) in minutes while leaving most internal \texttt{32 MiB} payload blocks in plaintext. Conventional forensic utilities exhaust rescue RAM, suffer quadratic $O(K \cdot M \cdot n)$ cost re-hashing per-inode seeded \texttt{ext4} \texttt{CRC-32C} checksums, hallucinate over JSON magic collisions, \texttt{unwritten} extents, or symmetric \texttt{BAT} ties, and corrupt dirty \texttt{regf} hives or Active Directory (\texttt{NTDS.dit}) state. We formalize the deterministic single-pass, bounded-memory forensic machine $\mathcal{E}_{\mathrm{Rec}} = (\mathcal{V}_{\mathrm{src}}, B_{\mathrm{ram}}, \mathcal{F}, \mathcal{O}, \mathcal{G}_{\mathrm{veto}}, \mathcal{P}_{\mathrm{prov}}, \mathcal{V}_{\mathrm{out}})$ and evaluate its frozen implementation (\texttt{v3.0.6} C\#/PS and Python 3 stdlib) across six reproducible batteries (\texttt{B1}--\texttt{B6}): (1)~\texttt{GF(2)} linear decoupling of Castagnoli \texttt{CRC-32C} (\texttt{ext4} + affine \texttt{iSCSI}) achieving \texttt{0/10,000} divergences and \texttt{168.73x} mean speedup (\texttt{95\% CI [144.58x, 193.88x]}); (2)~single-pass read/write with zero \texttt{BAT} seek-back (\texttt{260.32--269.34 MiB} CLR WS reconciled with \texttt{221.18 MiB} analytical at \texttt{100 GiB}); (3)~4-way \texttt{ext4} conservation (\texttt{0/200} errors, Multi-FS \texttt{F1=1.000}, \texttt{0/25} JSON FPs); (4)~bipartite \texttt{SSAP/MCMF} with SPFA residual margin in single component $n \le 8192$ (\texttt{0/60} FAR, Wilson \texttt{95\% CI [0, 0.0602]}); and (5)~\texttt{20/20} dirty \texttt{regf} blocks and \texttt{30/30} Pre-FS hard vetoes. We transparently report two open boundaries in \texttt{v3.0.6}: silent read-failure skipping on \texttt{eh\_depth > 0} (\texttt{L10747} $\to$ \texttt{M-FUT-1}) and partial cross-OS \texttt{HardVetoes} agreement \texttt{25/30} ($\kappa=0.6667$ $\to$ \texttt{M-FUT-2}), grounded in 28 primary references.
+\noindent Intermittent encryption (\emph{First-N} / \emph{skip-step}) ransomware destroys \texttt{[MS-VHDX]} headers, circular logs, and Block Allocation Tables (\texttt{BAT}) in minutes while leaving most internal \texttt{32 MiB} payload blocks in plaintext. Conventional forensic utilities exhaust rescue RAM, suffer quadratic $O(K \cdot M \cdot n)$ cost re-hashing per-inode seeded \texttt{ext4} \texttt{CRC-32C} checksums, hallucinate over JSON magic collisions, \texttt{unwritten} extents, or symmetric \texttt{BAT} ties, and execute destructive \emph{in-place} repairs (\texttt{chkdsk /f}, \texttt{fsck.ext4 -y}) that corrupt dirty \texttt{regf} hives or Active Directory (\texttt{NTDS.dit}) state. We formalize the deterministic single-pass, bounded-memory forensic machine $\mathcal{E}_{\mathrm{Rec}} = (\mathcal{V}_{\mathrm{src}}, B_{\mathrm{ram}}, \mathcal{F}, \mathcal{O}, \mathcal{G}_{\mathrm{veto}}, \mathcal{P}_{\mathrm{prov}}, \mathcal{V}_{\mathrm{out}})$ and evaluate its frozen implementation (\texttt{Recuperar-VHDX-v3.0.6.ps1} and \texttt{bastion-rescue-universal.py}, audited internally under \texttt{[E1-INTERNAL-CI]}) across six reproducible laboratory batteries (\texttt{B1}--\texttt{B6}) using exact arbitrary-precision integer arithmetic (\texttt{math.comb} + \texttt{Fraction}, zero floating-point tail tolerance), complemented in \texttt{v2.0} by anonymized existential field evidence (\texttt{E2}, \texttt{SINGLE-SITE / N=1}). Under homogeneous two-sided 95\% confidence intervals and primary two-sided exact paired McNemar multiplicity testing (Holm--Bonferroni, $m=5, \alpha=0.05$): (1)~\texttt{GF(2)} linear decoupling of Castagnoli \texttt{CRC-32C} (\texttt{ext4} + affine \texttt{iSCSI}) achieves \texttt{0/10,000} divergences (\texttt{CP [0.0000, 0.00036882]}) and \texttt{168.73x} ratio-of-means speedup (\texttt{bootstrap 95\% CI [144.58x, 193.88x]}); (2)~single-pass read/write with zero \texttt{BAT} seek-back achieves \texttt{260.32--269.34 MiB} CLR WS reconciled with \texttt{221.18 MiB} analytical at \texttt{100 GiB} and rejects truncated logs; (3)~4-way \texttt{ext4} conservation yields \texttt{0/200} errors and Multi-FS \texttt{F1=1.000} with \texttt{0/25} JSON FPs (McNemar \texttt{p\_holm=2.384e-07}; secondary Fisher \texttt{6.329e-14}); (4)~bipartite \texttt{SSAP/MCMF} with SPFA residual margin in single component $n \le 8192$ achieves \texttt{0/60} FAR --- conservatively over $N_{\mathrm{eff}}=30$ coupled pairs, McNemar \texttt{(0, 30)} \texttt{p\_raw=1.863e-09}, \texttt{p\_holm=9.313e-09}, two-sided 95\% \texttt{Wilson [0.0000, 0.1135]}, \texttt{CP [0.0000, 0.1157]} (secondary/descriptive $N=60$ vertices \texttt{Wilson [0.0000, 0.0602]}, exact Fisher \texttt{p\_holm=1.035e-34}); and (5)~\texttt{20/20} dirty \texttt{regf} blocks and \texttt{30/30} Pre-FS vetoes (McNemar \texttt{p\_holm=3.815e-06}; secondary Fisher \texttt{4.353e-11}). We transparently disclose three \texttt{v3.0.6} boundaries (\texttt{L10747} \texttt{eh\_depth > 0} $\to$ \texttt{M-FUT-1}, \texttt{B6} \texttt{25/30} $\kappa=0.6667$ $\to$ \texttt{M-FUT-2}, and guard \texttt{L14070} on \texttt{32 MiB} blocks) plus five field-derived extensions (\S\ref{sec:field}) grounded in 28 primary references.
 \end{abstract}
 
 \vspace{0.4em}
-\noindent\textbf{Keywords:} \texttt{[MS-VHDX]} Forensics; Intermittent Encryption; \texttt{GF(2)} \texttt{CRC-32C}; Bipartite \texttt{MCMF}; \texttt{ext4} Unwritten Extents; \texttt{regf} Surgery; Single-Pass Streaming.
+\noindent\textbf{Keywords:} \texttt{[MS-VHDX]} Forensics; Intermittent Encryption; \texttt{GF(2)} \texttt{CRC-32C}; Bipartite \texttt{MCMF}; \texttt{ext4} Unwritten Extents; \texttt{regf} Surgery; Exact Integer Statistics; Single-Pass Streaming.
 
-\section{Introduction and Demarcation From \texttt{VTI-RES-2026-04}}
+\section{Introduction and Tri-Monographic Demarcation}
 
-Intermittent encryption~\cite{R07,R08,R09} shatters \texttt{[MS-VHDX]} metadata~\cite{R16} while leaving plaintext data blocks detached from their logical offsets. Whereas companion systemic monograph \texttt{VTI-RES-2026-04 v3.0} exposes only the logical DR interface \texttt{O1}--\texttt{O4}, this autonomous work formalizes $\mathcal{E}_{\mathrm{Rec}}$, proves Theorems \texttt{T1}--\texttt{T2} (scoped) and Propositions \texttt{P3}--\texttt{P4}, executes batteries \texttt{B1}--\texttt{B6} in \texttt{os.tmpdir()}, and documents two concrete \texttt{v3.0.6} defects (\texttt{M-FUT-1}, \texttt{M-FUT-2}).
+Intermittent encryption~\cite{R07,R08,R09} shatters \texttt{[MS-VHDX]} metadata~\cite{R16} while leaving plaintext \texttt{32 MiB} payload blocks detached from logical offsets. Traditional tools fail under constrained rescue RAM~\cite{R13,R15}, quadratic $O(K \cdot M \cdot n)$ re-hashing of seeded \texttt{ext4} \texttt{metadata\_csum}~\cite{R01,R17,R18}, silent hallucinations on JSON magic collisions~\cite{R10,R11,R12,R14} or \texttt{unwritten} extents, and destructive \emph{in-place} repairs (\texttt{chkdsk /f}, \texttt{fsck.ext4 -y}) that corrupt dirty \texttt{regf} hives~\cite{R25}, \texttt{BitLocker}/\texttt{DPAPI} protectors~\cite{R26}, or Active Directory \texttt{NTDS.dit} \emph{USN} sequences~\cite{R27}.
+
+This revised edition \texttt{v2.0} (superseding \texttt{v1.0}) reinforces \texttt{VTI-RES-2026-05} with exact arbitrary-precision integer statistics, a public verification archive (\texttt{compute\_stats.py}, \texttt{b1\_b6\_results.json}, \texttt{reproduce\_verify.py}, \texttt{REPRODUCING.md}, and \texttt{MANIFEST\_SHA256.json} under \texttt{CC BY 4.0}, while proprietary executables \texttt{Recuperar-VHDX-v3.0.6.ps1} and \texttt{bastion-rescue-universal.py} remain in a private repository under \texttt{[E1-INTERNAL-CI]}), full \texttt{E1} scope disclosure, and five anonymized field extensions (\texttt{E2}, \texttt{SINGLE-SITE / N=1}). Table~\ref{tab:tri} establishes strict anti-\emph{salami-slicing} and non-double-counting boundaries across the \texttt{VTI-RES} trilogy.
+
+\begin{table*}[t]
+\centering
+\caption{Tri-Monographic Demarcation (\texttt{VTI-RES-2026-04 v4.0} vs.\ \texttt{-05 v2.0} vs.\ \texttt{-06 v2.0}) and Non-Double-Counting Rule.}
+\label{tab:tri}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l c Y@{}}
+\toprule
+\textbf{Scientific Plane / Domain} & \textbf{Owning Paper} & \textbf{Exclusive Scope \& Anti-Double-Counting Rule} \\
+\midrule
+24$\times$7 Defense, \texttt{BASTION-FLEET-CMD-V3}, \texttt{BVLT1}/\texttt{M12} Vaults, Tier-1 SOC & \texttt{2026-04 (v4.0)} & Owns 8-tuple $\mathcal{E}$, $C_1$--$C_{13}$, $I_1$--$I_8$, \texttt{B1}--\texttt{B20}; exposes only logical DR interface \texttt{O1}--\texttt{O4} in \S3.3.4. \\
+Single-Pass \texttt{[MS-VHDX]} Forensics, \texttt{GF(2)}, \texttt{MCMF}, DBMS Pages \& Windows Hives & \texttt{2026-05 (v2.0)} & Exclusive owner of $\mathcal{E}_{\mathrm{Rec}}$, \texttt{T1}--\texttt{P4}, \texttt{B1}--\texttt{B6}, and anonymized field extensions (\S\ref{sec:field}). \\
+Cross-Plane Evidence-to-Action Governance, \texttt{SecKB}, 9D Gate \texttt{T7} \& MCP & \texttt{2026-06 (v2.0)} & Owns $\mathcal{M}$, \texttt{T1}--\texttt{P6}, \texttt{S0+B1--B8}. Observations from the shared anonymized \texttt{SINGLE-SITE / N=1} case are \textbf{never} counted as independent replications across papers. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \section{Formal Tuple $\mathcal{E}_{\mathrm{Rec}}$ and Six Invariants ($I_{R1}$--$I_{R6}$)}
 
 \begin{equation}
 \mathcal{E}_{\mathrm{Rec}} = \bigl(\mathcal{V}_{\mathrm{src}}, B_{\mathrm{ram}}, \mathcal{F}, \mathcal{O}, \mathcal{G}_{\mathrm{veto}}, \mathcal{P}_{\mathrm{prov}}, \mathcal{V}_{\mathrm{out}}\bigr)
 \end{equation}
-with seven deterministic operators $\mathcal{O} = (O_{\mathrm{Log}}, O_{\mathrm{Pass1}}, O_{\mathrm{GF2}}, O_{\mathrm{Probe}}, O_{\mathrm{MCMF}}, O_{\mathrm{Surg}}, O_{\mathrm{Pass2}})$ governed by: $I_{R1}$ (read-only evidence~\cite{R15}), $I_{R2}$ (single-pass read/write, zero \texttt{BAT} seek-back), $I_{R3}$ (4-way physical-virtual conservation with \texttt{UnwrittenOnly}), $I_{R4}$ (bit-exact \texttt{GF(2)} equivalence), $I_{R5}$ (epistemic non-hallucination capping \texttt{BootReadinessScore} $\le 39$ on ambiguity/veto), and $I_{R6}$ (transactional \texttt{regf} conservation).
+with structural analyzers $\mathcal{F} = \{\texttt{ext2/3/4+JBD2}, \texttt{NTFS}, \texttt{ReFS}, \texttt{Btrfs}, \texttt{LVM2}, \texttt{FAT32\_ESP}, \texttt{LINUX\_SWAP}, \texttt{XFS\_RO}\}$~\cite{R17,R18,R19,R20,R21,R22,R23,R24}, seven deterministic operators $\mathcal{O} = (O_{\mathrm{Log}}, O_{\mathrm{Pass1}}, O_{\mathrm{GF2}}, O_{\mathrm{Probe}}, O_{\mathrm{MCMF}}, O_{\mathrm{Surg}}, O_{\mathrm{Pass2}})$ (preceded in multi-copy field triage by pre-container lineage operator $O_{\mathrm{Lin}}$), 7-state provenance map $\mathcal{P}_{\mathrm{prov}}$, and \texttt{SHA-256}-verified clone $\mathcal{V}_{\mathrm{out}}$~\cite{R28}. Six invariants govern execution:
+\begin{itemize}[leftmargin=*,nosep]
+  \item $I_{R1}$ (\emph{Immutability \& Destructive-Repair Veto}~\cite{R15}): zero writes to $\mathcal{V}_{\mathrm{src}}$ and an absolute deterministic veto in $\mathcal{G}_{\mathrm{veto}}$ against \texttt{chkdsk /f}, \texttt{SpotFix}, \texttt{fsck.ext4 -y}, and \texttt{xfs\_repair} on source masters/clones prior to validated logical extraction.
+  \item $I_{R2}$ (\emph{Single-Pass Zero-Seek-Back \& Degraded-Storage Discipline}): 1 sequential read pass, 1 sequential write pass with zero \texttt{BAT} seek-back; under degraded shared CSV/SAN storage, sequential \texttt{1-a-1} draining with a \texttt{< 15 ms} latency watchdog prevents \emph{Self-DoS}.
+  \item $I_{R3}$ (\emph{4-Way Physical-Virtual Conservation}): $|\mathcal{B}_{\mathrm{phys}}| = N_{\mathrm{mapped}} + N_{\mathrm{enc}} + N_{\mathrm{zero}} + N_{\mathrm{orphan}}$, $\mathrm{EffAlloc} = \mathrm{MappedAlloc} + \mathrm{MissingAlloc}$, and $\mathrm{RawAlloc} = \mathrm{EffAlloc} + \mathrm{UnwrittenOnly}$.
+  \item $I_{R4}$ (\emph{Bit-Exact \texttt{GF(2)} Equivalence}): $O_{\mathrm{GF2}}$ matches full hashing bit-for-bit across $n \in \{4084, 4088, 4092\}$.
+  \item $I_{R5}$ (\emph{Epistemic Non-Hallucination}): $\Delta_u < \Delta_{\min}$ blocks \texttt{INFERRED\_UNIQUE}; any ambiguity or \texttt{HardVeto} caps heuristic \texttt{BootReadinessScore} $\le 39$.
+  \item $I_{R6}$ (\emph{Transactional \texttt{regf} Conservation}): no mutation under \texttt{seq1 != seq2} or \texttt{cbData} change; clean surgery preserves \texttt{seq1 == seq2}, recomputes \texttt{508 B} \texttt{XOR-32}, and writes a prior \texttt{DPAPI} backup.
+\end{itemize}
 
 \section{Main Theoretical Results (\texttt{T1}, Scoped \texttt{T2}, \texttt{P3}, \texttt{P4})}
 
-\textbf{Theorem 1 (\texttt{T1} --- \texttt{GF(2)} Linear \texttt{CRC-32C}):} For Castagnoli~\cite{R01,R02,R03} with reflected transition matrix $A \in \mathbb{F}_2^{32\times 32}$,
+\textbf{Theorem 1 (\texttt{T1} --- \texttt{GF(2)} Linear \texttt{CRC-32C}):} For Castagnoli~\cite{R01,R02,R03} with reflected 1-bit transition matrix $A \in \mathbb{F}_2^{32\times 32}$,
 \begin{equation}
 \mathrm{CRC}_{\mathrm{ext4}}(s,X) = \mathrm{RawCrc32c}(0,X) \oplus A^{8n} s
 \end{equation}
-and in the affine \texttt{iSCSI}/\texttt{[MS-VHDX]} regime,
+and in the affine \texttt{iSCSI}/\texttt{[MS-VHDX]} regime (\texttt{init = xorout = 0xFFFFFFFF}),
 \begin{equation}
 \mathrm{CRC}_{\mathrm{iSCSI}}(s_{\mathrm{init}},X) = \bigl(\mathrm{RawCrc32c}(0,X) \oplus \texttt{0xFFFFFFFF}\bigr) \oplus A^{8n} s_{\mathrm{init}}
 \end{equation}
-evaluated in $O(1)$ via four 256-word tables (\texttt{4 KiB})~\cite{R18}.
+evaluated in $O(1)$ via four 256-word lookup tables (\texttt{4 KiB})~\cite{R18}.
 
-\textbf{Theorem 2 (\texttt{T2} --- Scoped 4-Way Conservation):} When all traversed \texttt{0xF30A} extent-tree index nodes are readable, \texttt{ee\_len > 32768} cleanly partitions \texttt{RawAlloc} into $\mathrm{EffAlloc} \sqcup \mathrm{UnwrittenOnly}$ with zero unwritten extents counted as missing. \emph{Open defect (\texttt{L10747} $\to$ \texttt{M-FUT-1}):} \texttt{v3.0.6} skips unreadable \texttt{eh\_depth > 0} subtrees without emitting \texttt{INDETERMINATE}.
+\textbf{Theorem 2 (\texttt{T2} --- Scoped 4-Way Conservation):} When all traversed \texttt{0xF30A} extent-tree index nodes are readable without I/O error, \texttt{ee\_len > 32768} cleanly partitions \texttt{RawAlloc} into $\mathrm{EffAlloc} \sqcup \mathrm{UnwrittenOnly}$ with zero unwritten extents counted as missing. \emph{Disclosed \texttt{E1} defect (\texttt{L10747} $\to$ \texttt{M-FUT-1}):} frozen \texttt{v3.0.6} skips unreadable \texttt{eh\_depth > 0} subtrees without emitting \texttt{INDETERMINATE}.
 
-\textbf{Proposition 3 (\texttt{P3} --- Residual \texttt{SSAP/MCMF} Margin):} Inside single component $n \le 8192$~\cite{R04,R05,R06}, unrouting $S \to u \to p^* \to T$ and running residual SPFA computes exact global alternating-cycle margin $\Delta_u = \mathrm{OPT}(E \setminus \{(u,p^*)\}) - \mathrm{OPT}(E) \ge 0$, firing \texttt{AMBIGUOUS\_BAT\_MAPPING} whenever $\Delta_u < \Delta_{\min}$. Above \texttt{8192} nodes, \texttt{v3.0.6} operates explicitly as \texttt{HEURISTIC\_WINDOWED}.
+\textbf{Proposition 3 (\texttt{P3} --- Residual \texttt{SSAP/MCMF} Margin):} Inside single component $n \le 8192$~\cite{R04,R05,R06}, unrouting $S \to u \to p^* \to T$ and running residual SPFA computes exact global alternating-cycle margin $\Delta_u = \mathrm{OPT}(E \setminus \{(u,p^*)\}) - \mathrm{OPT}(E) \ge 0$, firing \texttt{AMBIGUOUS\_BAT\_MAPPING} whenever $\Delta_u < \Delta_{\min}$. Above \texttt{8192} nodes, \texttt{v3.0.6} operates explicitly as \texttt{HEURISTIC\_WINDOWED}. \emph{Disclosed \texttt{E1} guard (\texttt{L14070}):} \texttt{v3.0.6} gates ambiguity propagation by \texttt{bBytes < 33554432L || pureGptFallbackMcmf}, silencing that branch for \texttt{32 MiB} blocks under \texttt{ext4}/\texttt{NTFS} plans (tracked in \texttt{M-FUT-2}).
 
-\textbf{Proposition 4 (\texttt{P4} --- Transactional \texttt{regf} Surgery):} Mutating \texttt{regf}~\cite{R25} strictly under \texttt{seq1 == seq2}, invariant \texttt{cbData}, \texttt{DPAPI} sibling backup, preserved \texttt{seq1 == seq2}, and atomic \texttt{508 B} \texttt{XOR-32} recomputation guarantees zero dirty-hive corruption and zero \texttt{hbin} cell shift.
+\textbf{Proposition 4 (\texttt{P4} --- Transactional \texttt{regf} Surgery):} Mutating \texttt{regf}~\cite{R25} strictly under \texttt{seq1 == seq2}, invariant \texttt{cbData}, \texttt{DPAPI} sibling backup, preserved \texttt{seq1 == seq2}, and atomic \texttt{508 B} \texttt{XOR-32} recomputation guarantees zero dirty-hive corruption and zero \texttt{hbin} cell shift. \emph{Conditional \texttt{E1} scope:} auxiliary reallocation in \texttt{softwareHive} (\texttt{L5851--5898}), \texttt{cbData} zeroing in \texttt{IFEO} (\texttt{L5936}), and \texttt{lf/lh/ri} subkey edits in \texttt{bcdHive} (\texttt{L6000--6010}) lie explicitly outside the invariant-\texttt{cbData} premise verified on \texttt{samHive} in \texttt{B5}.
 
-\section{Empirical Results (\texttt{B1}--\texttt{B6}) and Roadmap (\texttt{M-FUT-1}--\texttt{M-FUT-6})}
+\section{Exact Integer Statistics (\texttt{B1}--\texttt{B6}) and Field Extensions}
+
+All statistical tests in \texttt{v2.0} run in exact arbitrary-precision integer combinatorics (\texttt{math.comb} + \texttt{Fraction}, zero floating-point tail tolerance), verified via \texttt{compute\_stats.py --self-test} and \texttt{reproduce\_verify.py} on sanitized \texttt{b1\_b6\_results.json}. In \texttt{v1.0}, the float threshold \texttt{px <= p\_obs + 1e-12} erroneously admitted 28 extra tail tables in \texttt{B4}, inflating Fisher \texttt{p\_raw} to \texttt{1.223e-13}. Eliminating float tolerance restores the exact rational value $2/\binom{120}{60} = 2.070 \times 10^{-35}$.
+
+Because Bastion and each baseline evaluate the same synthetic instances, our \textbf{primary confirmatory multiplicity family} ($m=5$, Holm--Bonferroni, $\alpha=0.05$) uses the \textbf{two-sided exact paired McNemar test} over discordant pairs $(b,c)$ under the conservative independent unit $N_{\mathrm{eff}} = 30$ coupled pairs in \texttt{B4} (Table~\ref{tab:holm}). The two-sided exact Fisher test is reported explicitly as a \textbf{secondary/descriptive analysis} and never counted as independent evidence beyond the 30 pairs. Every Clopper--Pearson and Wilson CI in Table~\ref{tab:b1b6} follows a \textbf{homogeneous two-sided 95\% convention}: certifying \texttt{< 1\%} error with \texttt{0} failures explicitly distinguishes the one-sided 95\% upper bound ($n \ge 299$, Rule of Three $\approx 300$) from two-sided 95\% bounds ($n \ge 368$ Clopper--Pearson / $n \ge 381$ Wilson).
 
 \begin{table*}[t]
 \centering
-\caption{Summary of Reproducible Empirical Batteries \texttt{B1}--\texttt{B6} (\texttt{seed=20261122}, \texttt{os.tmpdir()}).}
+\caption{Summary of Reproducible Empirical Batteries \texttt{B1}--\texttt{B6} (\texttt{seed=20261122}, \texttt{<OS\_TMPDIR>}, Homogeneous Two-Sided 95\% CIs).}
+\label{tab:b1b6}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}c l Y Y c@{}}
 \toprule
-\textbf{ID} & \textbf{Target} & \textbf{Measured Result} & \textbf{95\% CI / Holm--Bonferroni} & \textbf{Verdict} \\
+\textbf{ID} & \textbf{Target} & \textbf{Measured Result (\texttt{b1\_b6\_results.json})} & \textbf{Exact Stats (Two-Sided 95\% CI / Primary McNemar)} & \textbf{Verdict} \\
 \midrule
-\texttt{B1} & \texttt{O\_GF2} & \texttt{0/10,000} (\texttt{ext4} \& \texttt{iSCSI}); \texttt{168.73x} speedup & \texttt{CP [0, 0.00037]}; boot \texttt{[144.58x, 193.88x]} & \textbf{PASS} \\
-\texttt{B2} & Single-Pass & \texttt{1R/1W}, \texttt{ZeroSeekBack}, WS \texttt{260--269 MiB}, trunc.\ log rej. & Reconciled vs.\ \texttt{221.18 MiB} analytical \texttt{100 GiB} & \textbf{PASS} \\
-\texttt{B3} & 4-Way / Multi-FS & \texttt{0/200} \texttt{ext4} err.; \texttt{F1=1.000} (\texttt{TP=60, TN=40, 0/25} JSON FP) & \texttt{p\_holm=7.91e-14} (\texttt{MagicCarver}), \texttt{2.21e-10} & \textbf{PASS} \\
-\texttt{B4} & \texttt{MCMF} $\Delta$ & \texttt{0/60} FAR on symmetric ties; alt.\ cycle caught; \texttt{0/100} random FP & \texttt{Wilson [0, 0.0602]} ($\le 6.02\%$); \texttt{p\_holm=4.89e-13} & \textbf{PASS} \\
-\texttt{B5} & \texttt{regf} / Pre-FS & \texttt{20/20} clean, \texttt{20/20} dirty blocked, \texttt{30/30} Pre-FS, \texttt{0/20} ELF FP & \texttt{p\_holm=4.35e-11} & \textbf{PASS} \\
+\texttt{B1} & \texttt{O\_GF2} & \texttt{0/10,000} (\texttt{ext4} \& \texttt{iSCSI}); \texttt{168.73x} ratio-of-means speedup & \texttt{CP [0.0000, 0.00037]}; paired boot \texttt{[144.58x, 193.88x]} & \textbf{PASS} \\
+\texttt{B2} & Single-Pass & \texttt{1R/1W}, \texttt{ZeroSeekBack}, WS \texttt{260.32--269.34 MiB}, trunc.\ log rej. & Reconciled vs.\ \texttt{221.18 MiB} analytical \texttt{100 GiB} & \textbf{PASS} \\
+\texttt{B3} & 4-Way / Multi-FS & \texttt{0/200} \texttt{ext4} err.; \texttt{F1=1.000} (\texttt{TP=60, TN=40, 0/25} JSON FP) & \texttt{CP [0.0000, 0.0183]}; McNemar \texttt{p\_holm=2.384e-07} & \textbf{PASS} \\
+\texttt{B4} & \texttt{MCMF} $\Delta$ & \texttt{0/60} FAR (30 pairs); alt.\ cycle caught; \texttt{0/100} random FP & $N_{\mathrm{eff}}=30$: McNemar \texttt{p\_holm=9.313e-09}, \texttt{Wilson [0, 0.1135]}, \texttt{CP [0, 0.1157]} ($N=60$ \texttt{Wilson [0, 0.0602]}) & \textbf{PASS} \\
+\texttt{B5} & \texttt{regf} / Pre-FS & \texttt{20/20} clean, \texttt{20/20} dirty blocked, \texttt{30/30} Pre-FS, \texttt{0/20} ELF FP & Clean \texttt{CP [0.8316, 1]}; McNemar \texttt{p\_holm=3.815e-06} & \textbf{PASS} \\
 \texttt{B6} & Cross-OS $N=30$ & \texttt{30/30} \texttt{osFamily}/Pre-FS; \texttt{25/30} \texttt{HardVetoes} (Scen.\ 2 div.) & \texttt{CP [0.6528, 0.9436]}, $\kappa=0.6667$ & \textbf{Partial ($H_6$)} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-Six milestones guide \texttt{v3.1+}: \texttt{M-FUT-1} (tri-state \texttt{INDETERMINATE} at \texttt{L10747}), \texttt{M-FUT-2} (unifying \texttt{AMBIGUOUS\_BAT\_MAPPING} across C\#/PS and Python), \texttt{M-FUT-3} (external \texttt{e2fsprogs} vectors \& live \texttt{100 GiB} tests), \texttt{M-FUT-4} (explicit inter-window cut flagging), \texttt{M-FUT-5} (crash-consistency fault injection \& deeper \texttt{ReFS}/\texttt{Btrfs}), and \texttt{M-FUT-6} (\texttt{hiberfil.sys} / Fast Startup warning).
+\begin{table*}[t]
+\centering
+\caption{Exact Integer-Arithmetic Holm--Bonferroni Family ($m=5, \alpha=0.05$): Primary Paired McNemar vs.\ Secondary Descriptive Fisher.}
+\label{tab:holm}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c Y c c c Y@{}}
+\toprule
+\textbf{Rank} & \textbf{Comparison (\texttt{B3}--\texttt{B5})} & \textbf{Disc.\ $(b,c)$} & \textbf{McNemar $p_{\mathrm{raw}}$} & \textbf{McNemar $p_{\mathrm{holm}}$} & \textbf{Secondary/Descriptive Fisher ($2\times 2$ / $p_{\mathrm{raw}}$ / $p_{\mathrm{holm}}$)} \\
+\midrule
+1 & \texttt{B4}: \texttt{O\_MCMF} vs.\ \texttt{Greedy} (FAR) & \texttt{(0, 30)} ($N_{\mathrm{eff}}=30$) & \texttt{1.863e-09} & \textbf{\texttt{9.313e-09}} ($\times 5$) & \texttt{[[0,60],[60,0]]}, \texttt{2.070e-35}, \texttt{1.035e-34} (Rank 1, $\times 5$) \\
+2 & \texttt{B3}: Bastion vs.\ \texttt{MagicCarver} (JSON) & \texttt{(0, 25)} & \texttt{5.960e-08} & \textbf{\texttt{2.384e-07}} ($\times 4$) & \texttt{[[0,25],[25,0]]}, \texttt{1.582e-14}, \texttt{6.329e-14} (Rank 2, $\times 4$) \\
+3 & \texttt{B3}: Bastion vs.\ \texttt{EntropyOnly} ($N=40$) & \texttt{(0, 25)} & \texttt{5.960e-08} & \textbf{\texttt{2.384e-07}} ($\times 3$ max) & \texttt{[[0,40],[25,15]]}, \texttt{2.214e-10}, \texttt{2.214e-10} (Rank 5, $\times 1$) \\
+4 & \texttt{B5}: \texttt{O\_Surg} vs.\ \texttt{Blind} (Dirty \texttt{regf}) & \texttt{(0, 20)} & \texttt{1.907e-06} & \textbf{\texttt{3.815e-06}} ($\times 2$) & \texttt{[[20,0],[0,20]]}, \texttt{1.451e-11}, \texttt{4.353e-11} (Rank 3, $\times 3$) \\
+5 & \texttt{B5}: Pre-FS vs.\ \texttt{Blind} (ELF Text FP) & \texttt{(0, 20)} & \texttt{1.907e-06} & \textbf{\texttt{3.815e-06}} ($\times 1$ max) & \texttt{[[0,20],[20,0]]}, \texttt{1.451e-11}, \texttt{4.353e-11} (Rank 4, $\times 2$ max) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
-\section{Conclusion and Adapted CRediT Disclosure (COPE / ACM / IEEE)}
+\subsection{Anonymized Field Extensions (\texttt{E2}, \texttt{SINGLE-SITE / N=1})}
+\label{sec:field}
+Deployment of $\mathcal{E}_{\mathrm{Rec}}$ in a full multi-system post-ransomware recovery (anonymized with zero organization, host, network, or granular date identifiers) existentially validated five extensions through \texttt{v3.4.0}:
+(1)~\textbf{Pre-Container Lineage Operator ($O_{\mathrm{Lin}}$):} quadruple proof (OS identity, FS UUID, latest log/DBMS timestamp, logical anchor), \texttt{IsReadOnly=True} on offline LUNs, veto on mutating parents of orphan \texttt{.avhdx} chains, rejection of stale/double-encrypted (\texttt{2X}) copies, and \texttt{FIXED\_VHD\_DYNAMIC\_SOLVER\_FORBIDDEN};
+(2)~\textbf{Absolute Destructive-Utility Veto:} formal prohibition of \texttt{chkdsk /f}, \texttt{SpotFix}, \texttt{fsck.ext4 -y}, and \texttt{xfs\_repair} on source volumes in $I_{R1}$/$\mathcal{G}_{\mathrm{veto}}$;
+(3)~\textbf{DBMS Page Probes + Cross-Layer \texttt{Lucene 9} + Clean \texttt{initdb}:} resolving silent \texttt{32 MiB} \emph{VBlock swaps} via native page signatures (\texttt{InnoDB} \texttt{space\_id}/\texttt{page\_no}/\texttt{LSN}, \texttt{PostgreSQL} \texttt{xlp\_sysid}/\texttt{t\_ctid}, \texttt{SQL Server} \texttt{m\_pageId}/\texttt{m\_objId}), leveraging intact \texttt{Lucene 9} (\texttt{.cfs}/\texttt{.si}) segments when primary tables were hit, forbidding promotion of patched datadirs (\texttt{zero\_damaged\_pages}/\texttt{innodb\_force\_recovery}), and mandating clean \texttt{initdb} + logical gates (\texttt{pg\_dump}/\texttt{mysqldump}/\texttt{DBCC CHECKDB}, \texttt{0} FK errors);
+(4)~\textbf{Extended Surgical Windows Hive Parity ($O_{\mathrm{Surg}}$):} preserving \texttt{Service SIDs} (\texttt{netprofm}, \texttt{NlaSvc}, \texttt{sppsvc}, \texttt{TrustedInstaller}), \texttt{REG\_LINK} symlinks (\texttt{Wow6432Node}), \texttt{CBS\textbackslash{}Packages}, service \texttt{NTUSER.DAT}, \texttt{Start=4} orphaned AV neutralization, \texttt{BAD\_MZ} + \texttt{SHA-256} DLL audit, and \emph{file-infector} (\texttt{exefile}) scanning; and
+(5)~\textbf{Degraded-Storage Draining ($I_{R2}$):} sequential \texttt{1-a-1} acquisition with a \texttt{< 15 ms} latency watchdog across multi-VM fleets ($N \sim O(10)$, \texttt{100\%} zero-reboot survival).
 
-$\mathcal{E}_{\mathrm{Rec}}$ combines exact \texttt{GF(2)} acceleration, bounded-memory single-pass I/O, 4-way accounting, residual \texttt{MCMF} ambiguity vetoes, and transactional \texttt{regf}/Pre-FS gates while transparently documenting \texttt{M-FUT-1} and \texttt{M-FUT-2}. Per COPE, ACM, and IEEE policies, \textbf{Caio Gon\c{c}alves} is the \textbf{sole formal author}, supported by non-authorial adversarial review rounds and deterministic benchmark scripts.
+\section{Scope Box, Roadmap, and Adapted CRediT Disclosure}
+
+\noindent\fcolorbox{black!40}{gray!6}{%
+\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+\textbf{What Was Demonstrated vs.\ What Was Not Demonstrated (\texttt{v2.0}):}\\
+\textbf{Demonstrated:} formal proofs \texttt{T1}, scoped \texttt{T2}, \texttt{P3} ($n \le 8192$), and \texttt{P4}; reproducible lab batteries \texttt{B1}--\texttt{B6} in exact integer arithmetic via public \texttt{compute\_stats.py} + \texttt{b1\_b6\_results.json} + \texttt{reproduce\_verify.py}; and anonymized existential field evidence (\texttt{E2}, \texttt{SINGLE-SITE / N=1}) grounding the five extensions in \S\ref{sec:field}.\\
+\textbf{Not Demonstrated:} external \texttt{e2fsprogs}/SleuthKit binary tests or physical \texttt{>= 100 GiB} runs (\texttt{M-FUT-3}); full cross-OS parity $H_6$ (\texttt{B6} \texttt{25/30}, $\kappa=0.6667$, \texttt{M-FUT-2}); unconditional \texttt{eh\_depth > 0} soundness in \texttt{v3.0.6} (\texttt{L10747}, \texttt{M-FUT-1}); automated \texttt{softwareHive}/\texttt{IFEO}/\texttt{bcdHive} tests; or public inspection of private rescue executables (\texttt{[E1-INTERNAL-CI]}).
+}}
+
+\vspace{0.5em}
+Six milestones guide \texttt{v3.1+}: \texttt{M-FUT-1} (tri-state \texttt{INDETERMINATE} at \texttt{L10747}), \texttt{M-FUT-2} (unifying \texttt{AMBIGUOUS\_BAT\_MAPPING} and closing guard \texttt{L14070} on \texttt{32 MiB} blocks), \texttt{M-FUT-3} (external \texttt{e2fsprogs} vectors \& physical \texttt{>= 100 GiB} runs), \texttt{M-FUT-4} (explicit inter-window cut flagging), \texttt{M-FUT-5} (crash-consistency fault injection \& deeper \texttt{ReFS}/\texttt{Btrfs}), and \texttt{M-FUT-6} (\texttt{hiberfil.sys} / Fast Startup warning).
+
+Per COPE, ACM, and IEEE authorship policies, \textbf{Caio Gon\c{c}alves} is the \textbf{sole formal author}, responsible for conceptualization, methodology, supervision, validation, and final writing, supported by non-authorial multi-round adversarial review and deterministic verification scripts.
 
 \bibliographystyle{unsrt}
 \bibliography{references}

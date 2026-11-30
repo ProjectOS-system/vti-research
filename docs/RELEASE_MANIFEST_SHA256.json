@@ -1,0 +1,150 @@
+{
+  "generatedAtUtc": "2026-11-30T15:20:09.589Z",
+  "publications": 6,
+  "files": {
+    "docs/pdf/VTI-RES-2026-01_Executive_Brief_EN.pdf": {
+      "bytes": 373363,
+      "sha256": "53febc46b68765955a76717ba18317bbf9650ca5d133f43b0744fde155cc3c43"
+    },
+    "docs/pdf/VTI-RES-2026-01_Executive_Brief_PT.pdf": {
+      "bytes": 367795,
+      "sha256": "d9b74a879bdf2fbfa70aa6f587187362516a9e4e2756ca6d700a5a5f261129ca"
+    },
+    "docs/pdf/VTI-RES-2026-01_Paper_EN.pdf": {
+      "bytes": 1491715,
+      "sha256": "f8680b96de5a30ae6132b3e6e963876fa32948b276dc80d261be843815746a12"
+    },
+    "docs/pdf/VTI-RES-2026-01_Paper_PT.pdf": {
+      "bytes": 1538654,
+      "sha256": "341dea0de23d1ca55ce48ac3fc4ec31d5854bb7ea729ae83e6801a2d0b2355c9"
+    },
+    "docs/pdf/VTI-RES-2026-02_Executive_Brief_EN.pdf": {
+      "bytes": 279535,
+      "sha256": "71112cb35a0ed5c2da2f35128d4bb341d25cf3bc4c51edb6339fb6da3349cb94"
+    },
+    "docs/pdf/VTI-RES-2026-02_Executive_Brief_PT.pdf": {
+      "bytes": 282805,
+      "sha256": "07573cda0493183a3dd1d0164e7a6861cb52225e52305cdbb9c7a75f85ed4d5c"
+    },
+    "docs/pdf/VTI-RES-2026-02_Paper_EN.pdf": {
+      "bytes": 1127243,
+      "sha256": "026356e9185dfcec8752a01e74dc1c533d6c0379aea5780a42783ae62d91759b"
+    },
+    "docs/pdf/VTI-RES-2026-02_Paper_PT.pdf": {
+      "bytes": 1170150,
+      "sha256": "d322bb37c40a8b88f70d5154b3e4ae68ce2bd1cfaadeb18aeef081c3b99e19c5"
+    },
+    "docs/pdf/VTI-RES-2026-03_Executive_Brief_EN.pdf": {
+      "bytes": 329943,
+      "sha256": "188de0832be5690b3e55be8b219a176f4559c4bd1a08f574422527d586bb97f3"
+    },
+    "docs/pdf/VTI-RES-2026-03_Executive_Brief_PT.pdf": {
+      "bytes": 335741,
+      "sha256": "be3164d83151d5c1871afa875f505fe00cf35a7e0373164e9f2508657b683533"
+    },
+    "docs/pdf/VTI-RES-2026-03_Paper_EN.pdf": {
+      "bytes": 925833,
+      "sha256": "c0f4299c7423318936222bc37e4ee56bc3a61f268258bf2eea2b9959e025118e"
+    },
+    "docs/pdf/VTI-RES-2026-03_Paper_PT.pdf": {
+      "bytes": 967123,
+      "sha256": "62922e57e90384c65e3c2bc7986c2d9c4556be4e9170c6dec884cb96e42ccdd7"
+    },
+    "docs/pdf/VTI-RES-2026-04_Executive_Brief_EN.pdf": {
+      "bytes": 639824,
+      "sha256": "0ad29c2c0bad7cb594dda047bdf5134da66cca1cd76d01941c8d7cc6a293abe3"
+    },
+    "docs/pdf/VTI-RES-2026-04_Executive_Brief_PT.pdf": {
+      "bytes": 578787,
+      "sha256": "00521196da5b4eeeef330335d937ebe77b4f061ce362886f799efe2fdf15d391"
+    },
+    "docs/pdf/VTI-RES-2026-04_Paper_EN.pdf": {
+      "bytes": 2332074,
+      "sha256": "408e6be1e3e994827be8c6786095294f501d6ee025c88725e2a1c550d8f6a7e4"
+    },
+    "docs/pdf/VTI-RES-2026-04_Paper_PT.pdf": {
+      "bytes": 2365102,
+      "sha256": "d221589010d5c72fd6adfc978766bb2ac6969cbec4a72afcbe9dcc758215c8d8"
+    },
+    "docs/pdf/VTI-RES-2026-05_Executive_Brief_EN.pdf": {
+      "bytes": 535066,
+      "sha256": "59b9ee65eee1919684a3e04adda288d1dbfeeeb9232ee4f9276740c0cb530119"
+    },
+    "docs/pdf/VTI-RES-2026-05_Executive_Brief_PT.pdf": {
+      "bytes": 461614,
+      "sha256": "318b151490cb10d2b1feeba9e1b63312cee7cfa2b4b1ac091b15f57612a6130b"
+    },
+    "docs/pdf/VTI-RES-2026-05_Paper_EN.pdf": {
+      "bytes": 1619958,
+      "sha256": "57aed6154162691b069ad0835cfeb53e7a940b6c865caf1742590784dd72b8e9"
+    },
+    "docs/pdf/VTI-RES-2026-05_Paper_PT.pdf": {
+      "bytes": 1602357,
+      "sha256": "df9a02b4cf643b3269ec77152dc79d485173eada94b65b7389656708ad15abce"
+    },
+    "docs/pdf/VTI-RES-2026-06_Executive_Brief_EN.pdf": {
+      "bytes": 357760,
+      "sha256": "dc8699dc8cfd5e9610d562524876e95c753c249a733310bd42f65dda28a2295e"
+    },
+    "docs/pdf/VTI-RES-2026-06_Executive_Brief_PT.pdf": {
+      "bytes": 368688,
+      "sha256": "544f92aae99ca70270837b5f68d2fa3c8170144f7b2721a5b114ee95541f0475"
+    },
+    "docs/pdf/VTI-RES-2026-06_Paper_EN.pdf": {
+      "bytes": 1425245,
+      "sha256": "4c07bd4d843696c9e3efc84559b67a7a3f02c14c07000877c092cfd2e9388da4"
+    },
+    "docs/pdf/VTI-RES-2026-06_Paper_PT.pdf": {
+      "bytes": 1469388,
+      "sha256": "fb1a5578c28532e5e2d9b9ee8ef1bf524db994ec4f05609a77796665637dcfdb"
+    },
+    "docs/latex/VTI-RES-2026-01_LaTeX_Source.zip": {
+      "bytes": 38107,
+      "sha256": "7902e9ddb4416ccdeafa82a3e047b6aecc2ba553812141fc78c2b4e225695e34"
+    },
+    "docs/latex/VTI-RES-2026-02_LaTeX_Source.zip": {
+      "bytes": 29630,
+      "sha256": "7194fffcc7cb32841c1c5f87d335edf98816855816cbaa32b2dc8154fa7820d6"
+    },
+    "docs/latex/VTI-RES-2026-03_LaTeX_Source.zip": {
+      "bytes": 37207,
+      "sha256": "92b7b2a13503b1d04b762bd1bd59dc0478cacd7940460ec01ba5829969594b2d"
+    },
+    "docs/latex/VTI-RES-2026-04_LaTeX_Source.zip": {
+      "bytes": 25060,
+      "sha256": "41cb969bc45d910b02e21aa6b4e97b71aed9600637acc6d2fe7db432d886a11b"
+    },
+    "docs/latex/VTI-RES-2026-05_LaTeX_Source.zip": {
+      "bytes": 33587,
+      "sha256": "603d280dcb4543daf7a158ab111a29d9275d59b89136f12c8309615396b6bb36"
+    },
+    "docs/latex/VTI-RES-2026-06_LaTeX_Source.zip": {
+      "bytes": 25920,
+      "sha256": "a72199481d8469d723e1ae00b93b62768647e8edcacf1e8b34f092f9557c2567"
+    },
+    "reproducibility/VTI-RES-2026-05/LICENSE": {
+      "bytes": 732,
+      "sha256": "4a7f0b2dfb4dff38de56ed677f6a8bc10020c38576d2711cae5c57258ed3e955"
+    },
+    "reproducibility/VTI-RES-2026-05/MANIFEST_SHA256.json": {
+      "bytes": 801,
+      "sha256": "ddbf5b74a76a04a6db2857d32a19dd93227fb71eac9cc1d5e99cd08088135394"
+    },
+    "reproducibility/VTI-RES-2026-05/REPRODUCING.md": {
+      "bytes": 3020,
+      "sha256": "c88ad481026217745f0d96816bb1f02b1f497c3ae4082e1ebb8895dfe84e9bed"
+    },
+    "reproducibility/VTI-RES-2026-05/b1_b6_results.json": {
+      "bytes": 37837,
+      "sha256": "543246f60a2d18a7020a52f0f95255d5e3f324a70d9f7a080ec6c4942bfc95fe"
+    },
+    "reproducibility/VTI-RES-2026-05/compute_stats.py": {
+      "bytes": 9994,
+      "sha256": "1e9d4234d8f73524bcd0c2744817100522937bab7dd2761a64b668ac76e13d26"
+    },
+    "reproducibility/VTI-RES-2026-05/reproduce_verify.py": {
+      "bytes": 5014,
+      "sha256": "e4d20ee3e2a867eb731e4ecc674517380556a7b9e0a0459bfe06d81aa7c8d672"
+    }
+  }
+}

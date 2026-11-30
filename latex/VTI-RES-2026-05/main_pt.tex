@@ -1,4 +1,4 @@
-% Official VTI Research Technical Report VTI-RES-2026-05 (v1.0) | DOI: https://doi.org/10.5281/zenodo.24452824
+% Official VTI Research Technical Report VTI-RES-2026-05 (v2.0) | DOI (v1.0): https://doi.org/10.5281/zenodo.24688422
 \documentclass[10pt,twocolumn]{article}
 
 \usepackage[utf8]{inputenc}
@@ -26,7 +26,7 @@
 \author{%
   \textbf{Caio Gon\c{c}alves}\\
   \textit{Principal Investigator \& Chief Systems Architect, VTI Research (VTI, Brazil)}\\
-  \small Identificador T\'{e}cnico: \texttt{VTI-RES-2026-05} (Edi\c{c}\~{a}o \texttt{v1.0}) \quad|\quad DOI: \texttt{10.5281/zenodo.24452824} \quad|\quad \url{https://projectos-system.github.io/vti-research/}
+  \small Identificador T\'{e}cnico: \texttt{VTI-RES-2026-05} (Edi\c{c}\~{a}o \texttt{v2.0}) \quad|\quad DOI (\texttt{v1.0}): \texttt{10.5281/zenodo.24688422} \quad|\quad \url{https://projectos-system.github.io/vti-research/}
 }
 
 \date{Novembro de 2026}
@@ -37,66 +37,132 @@
 \maketitle
 
 \begin{abstract}
-\noindent Ransomwares com criptografia intermitente (\emph{First-N} / \emph{skip-step}) destroem cabe\c{c}alhos, logs circulares e a \texttt{BAT} de cont\^{e}ineres \texttt{[MS-VHDX]} em minutos, deixando grande fra\c{c}\~{a}o dos blocos de \texttt{32 MiB} em texto claro. Recuperadores convencionais esgotam a RAM de resgate, incorrem em custo quadr\'{a}tico $O(K \cdot M \cdot n)$ ao revalidar \texttt{CRC-32C} com semente por inode em \texttt{ext4}, alucinam sobre colis\~{o}es JSON, \emph{extents unwritten} ou empates na \texttt{BAT}, e corrompem colmeias \texttt{regf} sujas ou o Active Directory (\texttt{NTDS.dit}). Formalizamos a m\'{a}quina determin\'{\i}stica de passagem \'{u}nica e mem\'{o}ria limitada $\mathcal{E}_{\mathrm{Rec}} = (\mathcal{V}_{\mathrm{src}}, B_{\mathrm{ram}}, \mathcal{F}, \mathcal{O}, \mathcal{G}_{\mathrm{veto}}, \mathcal{P}_{\mathrm{prov}}, \mathcal{V}_{\mathrm{out}})$ e avaliamos sua implementa\c{c}\~{a}o congelada (\texttt{v3.0.6} C\#/PS e Python 3 stdlib) nas baterias \texttt{B1}--\texttt{B6}: (1)~desacoplamento linear \texttt{GF(2)} de \texttt{CRC-32C} (\texttt{ext4} + \texttt{iSCSI} afim) com \texttt{0/10.000} diverg\^{e}ncias e speedup \texttt{168,73x} (\texttt{IC 95\% [144,58x, 193,88x]}); (2)~passagem \'{u}nica sem \emph{seek-back} na \texttt{BAT} (\texttt{260,32--269,34 MiB} WS CLR reconciliado com \texttt{221,18 MiB} anal\'{\i}tico a \texttt{100 GiB}); (3)~contabilidade 4-vias \texttt{ext4} (\texttt{0/200} erros, Multi-FS \texttt{F1=1,000}, \texttt{0/25} FP JSON); (4)~\texttt{SSAP/MCMF} bipartido com margem residual SPFA em componente $n \le 8192$ (\texttt{0/60} FAR, Wilson \texttt{95\% [0, 0,0602]}); e (5)~bloqueio de \texttt{20/20} \texttt{regf} sujas e \texttt{30/30} vetos Pr\'{e}-FS. Reportamos com transpar\^{e}ncia duas lacunas abertas na \texttt{v3.0.6}: salto silencioso em erro de leitura de \texttt{eh\_depth > 0} (\texttt{L10747} $\to$ \texttt{M-FUT-1}) e concord\^{a}ncia parcial \texttt{25/30} ($\kappa=0,6667$ $\to$ \texttt{M-FUT-2}) em \texttt{HardVetoes}, sob 28 refer\^{e}ncias prim\'{a}rias verificadas.
+\noindent Ransomwares com criptografia intermitente (\emph{First-N} / \emph{skip-step}) destroem cabe\c{c}alhos, logs circulares e a \texttt{BAT} de cont\^{e}ineres \texttt{[MS-VHDX]} em minutos, deixando grande fra\c{c}\~{a}o dos blocos de \texttt{32 MiB} em texto claro. Recuperadores convencionais esgotam a RAM de resgate, incorrem em custo quadr\'{a}tico $O(K \cdot M \cdot n)$ ao revalidar \texttt{CRC-32C} com semente por inode em \texttt{ext4}, alucinam sobre colis\~{o}es JSON, \emph{extents unwritten} ou empates na \texttt{BAT}, e executam reparos destrutivos \emph{in-place} (\texttt{chkdsk /f}, \texttt{fsck.ext4 -y}) que corrompem colmeias \texttt{regf} sujas ou o Active Directory (\texttt{NTDS.dit}). Formalizamos a m\'{a}quina determin\'{\i}stica de passagem \'{u}nica e mem\'{o}ria limitada $\mathcal{E}_{\mathrm{Rec}} = (\mathcal{V}_{\mathrm{src}}, B_{\mathrm{ram}}, \mathcal{F}, \mathcal{O}, \mathcal{G}_{\mathrm{veto}}, \mathcal{P}_{\mathrm{prov}}, \mathcal{V}_{\mathrm{out}})$ e avaliamos sua implementa\c{c}\~{a}o congelada (\texttt{Recuperar-VHDX-v3.0.6.ps1} e \texttt{bastion-rescue-universal.py}, auditados internamente sob \texttt{[E1-INTERNAL-CI]}) nas seis baterias reprodut\'{\i}veis \texttt{B1}--\texttt{B6} em aritm\'{e}tica inteira exata (\texttt{math.comb} + \texttt{Fraction}, zero toler\^{a}ncia float), complementadas nesta edi\c{c}\~{a}o \texttt{v2.0} por evid\^{e}ncia existencial de campo anonimizada (\texttt{E2}, \texttt{SINGLE-SITE / N=1}). Sob conven\c{c}\~{a}o homog\^{e}nea de ICs 95\% bilaterais e an\'{a}lise confirmat\'{o}ria prim\'{a}ria por McNemar exato bilateral pareado (Holm--Bonferroni, $m=5, \alpha=0{,}05$): (1)~desacoplamento linear \texttt{GF(2)} de \texttt{CRC-32C} (\texttt{ext4} + \texttt{iSCSI} afim) obt\'{e}m \texttt{0/10.000} diverg\^{e}ncias (\texttt{CP [0,0000; 0,00036882]}) e speedup \texttt{168,73x} (\texttt{IC 95\% [144,58x; 193,88x]}); (2)~passagem \'{u}nica sem \emph{seek-back} na \texttt{BAT} atinge \texttt{260,32--269,34 MiB} WS CLR reconciliado com \texttt{221,18 MiB} anal\'{\i}tico a \texttt{100 GiB} e rejeita log truncado; (3)~contabilidade 4-vias \texttt{ext4} entrega \texttt{0/200} erros e Multi-FS \texttt{F1=1,000} com \texttt{0/25} FP JSON (McNemar \texttt{p\_holm=2,384e-07}; Fisher secund\'{a}rio \texttt{6,329e-14}); (4)~\texttt{SSAP/MCMF} bipartido com margem residual SPFA em componente $n \le 8192$ atinge \texttt{0/60} FAR --- conservadoramente em $N_{\mathrm{eff}}=30$ pares acoplados, McNemar \texttt{(0, 30)} \texttt{p\_raw=1,863e-09}, \texttt{p\_holm=9,313e-09}, \texttt{Wilson 95\% [0,0000; 0,1135]}, \texttt{CP [0,0000; 0,1157]} (secund\'{a}rio/descritivo $N=60$ v\'{e}rtices \texttt{Wilson [0,0000; 0,0602]}, Fisher exato \texttt{p\_holm=1,035e-34}); e (5)~bloqueio de \texttt{20/20} \texttt{regf} sujas e \texttt{30/30} vetos Pr\'{e}-FS (McNemar \texttt{p\_holm=3,815e-06}; Fisher secund\'{a}rio \texttt{4,353e-11}). Reportamos com transpar\^{e}ncia tr\^{e}s limites da \texttt{v3.0.6} (\texttt{L10747} \texttt{eh\_depth > 0} $\to$ \texttt{M-FUT-1}, \texttt{B6} \texttt{25/30} $\kappa=0{,}6667$ $\to$ \texttt{M-FUT-2} e guarda \texttt{L14070} em \texttt{32 MiB}) e cinco extens\~{o}es de campo (\S\ref{sec:campo}) sob 28 refer\^{e}ncias prim\'{a}rias verificadas.
 \end{abstract}
 
 \vspace{0.4em}
-\noindent\textbf{Palavras-chave:} Forense \texttt{[MS-VHDX]}; Criptografia Intermitente; \texttt{GF(2)} \texttt{CRC-32C}; \texttt{MCMF} Bipartido; \emph{Extents Unwritten} \texttt{ext4}; Cirurgia \texttt{regf}; Passagem \'{U}nica.
+\noindent\textbf{Palavras-chave:} Forense \texttt{[MS-VHDX]}; Criptografia Intermitente; \texttt{GF(2)} \texttt{CRC-32C}; \texttt{MCMF} Bipartido; \emph{Extents Unwritten} \texttt{ext4}; Cirurgia \texttt{regf}; Estat\'{\i}stica Inteira Exata; Passagem \'{U}nica.
 
-\section{Introdu\c{c}\~{a}o e Demarca\c{c}\~{a}o com \texttt{VTI-RES-2026-04}}
+\section{Introdu\c{c}\~{a}o e Demarca\c{c}\~{a}o Tri-Monogr\'{a}fica}
 
-A criptografia intermitente~\cite{R07,R08,R09} destr\'{o}i metadados \texttt{[MS-VHDX]}~\cite{R16} deixando blocos de payload desconectados. Enquanto \texttt{VTI-RES-2026-04 v3.0} apresenta apenas a interface sist\^{e}mica \texttt{O1}--\texttt{O4}, este estudo aut\^{o}nomo formaliza $\mathcal{E}_{\mathrm{Rec}}$, demonstra \texttt{T1}--\texttt{T2} (escopado) e \texttt{P3}--\texttt{P4}, executa \texttt{B1}--\texttt{B6} em \texttt{os.tmpdir()} e documenta abertamente \texttt{M-FUT-1} e \texttt{M-FUT-2}.
+A criptografia intermitente~\cite{R07,R08,R09} destr\'{o}i metadados \texttt{[MS-VHDX]}~\cite{R16} deixando blocos de \texttt{32 MiB} desconectados de seus deslocamentos l\'{o}gicos. Ferramentas convencionais falham sob RAM restrita de resgate~\cite{R13,R15}, custo quadr\'{a}tico $O(K \cdot M \cdot n)$ em \texttt{ext4} \texttt{metadata\_csum}~\cite{R01,R17,R18}, alucina\c{c}\~{o}es em colis\~{o}es JSON~\cite{R10,R11,R12,R14} ou \emph{extents unwritten}, e reparos destrutivos \emph{in-place} (\texttt{chkdsk /f}, \texttt{fsck.ext4 -y}) que corrompem colmeias \texttt{regf} sujas~\cite{R25}, protetores \texttt{BitLocker}/\texttt{DPAPI}~\cite{R26} ou sequ\^{e}ncias \emph{USN} do Active Directory (\texttt{NTDS.dit})~\cite{R27}.
+
+Esta edi\c{c}\~{a}o revisada \texttt{v2.0} (sucedendo \texttt{v1.0}) refor\c{c}a \texttt{VTI-RES-2026-05} com estat\'{\i}stica inteira exata, pacote p\'{u}blico reprodut\'{\i}vel (\texttt{compute\_stats.py}, \texttt{b1\_b6\_results.json}, \texttt{reproduce\_verify.py}, \texttt{REPRODUCING.md} e \texttt{MANIFEST\_SHA256.json} sob \texttt{CC BY 4.0}, mantendo \texttt{Recuperar-VHDX-v3.0.6.ps1} e \texttt{bastion-rescue-universal.py} em reposit\'{o}rio privado \texttt{[E1-INTERNAL-CI]}), transpar\^{e}ncia \texttt{E1} integral e cinco extens\~{o}es de campo anonimizadas (\texttt{E2}, \texttt{SINGLE-SITE / N=1}). A Tabela~\ref{tab:tri} delimita a fronteira anti-\emph{salami-slicing} e pro\'{\i}be dupla contagem na trilogia \texttt{VTI-RES}.
+
+\begin{table*}[t]
+\centering
+\caption{Demarca\c{c}\~{a}o Tri-Monogr\'{a}fica (\texttt{VTI-RES-2026-04 v4.0} vs.\ \texttt{-05 v2.0} vs.\ \texttt{-06 v2.0}) e Regra de N\~{a}o-Dupla-Contagem.}
+\label{tab:tri}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l c Y@{}}
+\toprule
+\textbf{Plano Cient\'{\i}fico / Dom\'{\i}nio} & \textbf{Paper Propriet\'{a}rio} & \textbf{Escopo Exclusivo e Regra Anti-Dupla-Contagem} \\
+\midrule
+Defesa 24$\times$7, \texttt{BASTION-FLEET-CMD-V3}, Cofres \texttt{BVLT1}/\texttt{M12} e SOC Camada 1 & \texttt{2026-04 (v4.0)} & Propriet\'{a}rio de $\mathcal{E}$, $C_1$--$C_{13}$, $I_1$--$I_8$, \texttt{B1}--\texttt{B20}; apresenta apenas a interface l\'{o}gica \texttt{O1}--\texttt{O4} em \S3.3.4. \\
+Forense \emph{Single-Pass} \texttt{[MS-VHDX]}, \texttt{GF(2)}, \texttt{MCMF}, P\'{a}ginas SGBD e Hives Windows & \texttt{2026-05 (v2.0)} & Propriet\'{a}rio exclusivo de $\mathcal{E}_{\mathrm{Rec}}$, \texttt{T1}--\texttt{P4}, \texttt{B1}--\texttt{B6} e extens\~{o}es de campo (\S\ref{sec:campo}). \\
+Governan\c{c}a \emph{Evidence-to-Action}, \texttt{SecKB}, Gate \texttt{T7} 9D e MCP & \texttt{2026-06 (v2.0)} & Propriet\'{a}rio de $\mathcal{M}$, \texttt{T1}--\texttt{P6}, \texttt{S0+B1--B8}. Observa\c{c}\~{o}es do mesmo incidente anonimizado \texttt{SINGLE-SITE / N=1} \textbf{nunca} s\~{a}o contabilizadas como replica\c{c}\~{o}es independentes. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \section{Tupla Formal $\mathcal{E}_{\mathrm{Rec}}$ e Seis Invariantes ($I_{R1}$--$I_{R6}$)}
 
 \begin{equation}
 \mathcal{E}_{\mathrm{Rec}} = \bigl(\mathcal{V}_{\mathrm{src}}, B_{\mathrm{ram}}, \mathcal{F}, \mathcal{O}, \mathcal{G}_{\mathrm{veto}}, \mathcal{P}_{\mathrm{prov}}, \mathcal{V}_{\mathrm{out}}\bigr)
 \end{equation}
-com sete operadores $\mathcal{O} = (O_{\mathrm{Log}}, O_{\mathrm{Pass1}}, O_{\mathrm{GF2}}, O_{\mathrm{Probe}}, O_{\mathrm{MCMF}}, O_{\mathrm{Surg}}, O_{\mathrm{Pass2}})$ regidos por $I_{R1}$ (evid\^{e}ncia somente-leitura~\cite{R15}), $I_{R2}$ (passagem \'{u}nica sem \emph{seek-back} na \texttt{BAT}), $I_{R3}$ (conserva\c{c}\~{a}o cont\'{a}bil 4-vias com \texttt{UnwrittenOnly}), $I_{R4}$ (equival\^{e}ncia bit-a-bit \texttt{GF(2)}), $I_{R5}$ (n\~{a}o-alucina\c{c}\~{a}o epist\^{e}mica limitando \texttt{BootReadinessScore} $\le 39$) e $I_{R6}$ (conserva\c{c}\~{a}o transacional \texttt{regf}).
+com analisadores $\mathcal{F} = \{\texttt{ext2/3/4+JBD2}, \texttt{NTFS}, \texttt{ReFS}, \texttt{Btrfs}, \texttt{LVM2}, \texttt{FAT32\_ESP}, \texttt{LINUX\_SWAP}, \texttt{XFS\_RO}\}$~\cite{R17,R18,R19,R20,R21,R22,R23,R24}, sete operadores $\mathcal{O} = (O_{\mathrm{Log}}, O_{\mathrm{Pass1}}, O_{\mathrm{GF2}}, O_{\mathrm{Probe}}, O_{\mathrm{MCMF}}, O_{\mathrm{Surg}}, O_{\mathrm{Pass2}})$ (precedidos em triagem de campo por $O_{\mathrm{Lin}}$), mapa epist\^{e}mico $\mathcal{P}_{\mathrm{prov}}$ de 7 estados e clone verificado por \texttt{SHA-256}~\cite{R28}. Seis invariantes regem a execu\c{c}\~{a}o:
+\begin{itemize}[leftmargin=*,nosep]
+  \item $I_{R1}$ (\emph{Imutabilidade e Veto a Reparos Destrutivos}~\cite{R15}): zero escritas em $\mathcal{V}_{\mathrm{src}}$ e veto determin\'{\i}stico absoluto em $\mathcal{G}_{\mathrm{veto}}$ a \texttt{chkdsk /f}, \texttt{SpotFix}, \texttt{fsck.ext4 -y} e \texttt{xfs\_repair} em origens antes de extra\c{c}\~{a}o l\'{o}gica validada.
+  \item $I_{R2}$ (\emph{Passagem \'{U}nica Zero-Seek-Back e Disciplina em Storage Degradada}): 1 passagem de leitura e 1 de escrita sem retroceder na \texttt{BAT}; sob storage CSV/SAN degradada, drenagem sequencial \texttt{1-a-1} com \emph{watchdog} \texttt{< 15 ms} evita \emph{Self-DoS}.
+  \item $I_{R3}$ (\emph{Conserva\c{c}\~{a}o Cont\'{a}bil 4-Vias}): $|\mathcal{B}_{\mathrm{phys}}| = N_{\mathrm{mapped}} + N_{\mathrm{enc}} + N_{\mathrm{zero}} + N_{\mathrm{orphan}}$, $\mathrm{EffAlloc} = \mathrm{MappedAlloc} + \mathrm{MissingAlloc}$ e $\mathrm{RawAlloc} = \mathrm{EffAlloc} + \mathrm{UnwrittenOnly}$.
+  \item $I_{R4}$ (\emph{Equival\^{e}ncia Bit-a-Bit \texttt{GF(2)}}): $O_{\mathrm{GF2}}$ coincide bit a bit com o c\'{a}lculo completo para $n \in \{4084, 4088, 4092\}$.
+  \item $I_{R5}$ (\emph{N\~{a}o-Alucina\c{c}\~{a}o Epist\^{e}mica}): $\Delta_u < \Delta_{\min}$ veta \texttt{INFERRED\_UNIQUE}; qualquer ambiguidade ou \texttt{HardVeto} trava a heur\'{\i}stica \texttt{BootReadinessScore} $\le 39$.
+  \item $I_{R6}$ (\emph{Conserva\c{c}\~{a}o Transacional \texttt{regf}}): nenhuma muta\c{c}\~{a}o sob \texttt{seq1 != seq2} ou altera\c{c}\~{a}o de \texttt{cbData}; cirurgia limpa preserva \texttt{seq1 == seq2}, recalcula \texttt{XOR-32} (\texttt{508 B}) e grava backup \texttt{DPAPI}.
+\end{itemize}
 
 \section{Resultados Te\'{o}ricos Principais (\texttt{T1}, \texttt{T2} Escopado, \texttt{P3}, \texttt{P4})}
 
-\textbf{Teorema 1 (\texttt{T1} --- Linearidade \texttt{GF(2)} do \texttt{CRC-32C}):} Para o polin\^{o}mio Castagnoli~\cite{R01,R02,R03} com matriz refletida $A \in \mathbb{F}_2^{32\times 32}$,
+\textbf{Teorema 1 (\texttt{T1} --- Linearidade \texttt{GF(2)} do \texttt{CRC-32C}):} Para o polin\^{o}mio Castagnoli~\cite{R01,R02,R03} com matriz de transi\c{c}\~{a}o refletida $A \in \mathbb{F}_2^{32\times 32}$,
 \begin{equation}
 \mathrm{CRC}_{\mathrm{ext4}}(s,X) = \mathrm{RawCrc32c}(0,X) \oplus A^{8n} s
 \end{equation}
-e no regime afim \texttt{iSCSI}/\texttt{[MS-VHDX]},
+e no regime afim \texttt{iSCSI}/\texttt{[MS-VHDX]} (\texttt{init = xorout = 0xFFFFFFFF}),
 \begin{equation}
 \mathrm{CRC}_{\mathrm{iSCSI}}(s_{\mathrm{init}},X) = \bigl(\mathrm{RawCrc32c}(0,X) \oplus \texttt{0xFFFFFFFF}\bigr) \oplus A^{8n} s_{\mathrm{init}}
 \end{equation}
 avaliado em $O(1)$ via 4 sub-tabelas de 256 palavras (\texttt{4 KiB})~\cite{R18}.
 
-\textbf{Teorema 2 (\texttt{T2} --- Conserva\c{c}\~{a}o 4-Vias Escopada):} Sob legibilidade integral dos n\'{o}s de \'{\i}ndice \texttt{0xF30A}, \texttt{ee\_len > 32768} particiona \texttt{RawAlloc} em $\mathrm{EffAlloc} \sqcup \mathrm{UnwrittenOnly}$ sem contar \emph{unwritten} como ausente. \emph{Defeito aberto (\texttt{L10747} $\to$ \texttt{M-FUT-1}):} a \texttt{v3.0.6} ignora sub\'{a}rvores \texttt{eh\_depth > 0} ileg\'{\i}veis sem propagar \texttt{INDETERMINATE}.
+\textbf{Teorema 2 (\texttt{T2} --- Conserva\c{c}\~{a}o 4-Vias Escopada):} Sob legibilidade integral dos n\'{o}s de \'{\i}ndice \texttt{0xF30A}, \texttt{ee\_len > 32768} particiona \texttt{RawAlloc} em $\mathrm{EffAlloc} \sqcup \mathrm{UnwrittenOnly}$ sem contar \emph{unwritten} como ausente. \emph{Defeito \texttt{E1} aberto (\texttt{L10747} $\to$ \texttt{M-FUT-1}):} a \texttt{v3.0.6} ignora sub\'{a}rvores \texttt{eh\_depth > 0} ileg\'{\i}veis sem propagar \texttt{INDETERMINATE}.
 
-\textbf{Proposi\c{c}\~{a}o 3 (\texttt{P3} --- Margem Residual \texttt{SSAP/MCMF}):} Em componente \'{u}nica $n \le 8192$~\cite{R04,R05,R06}, desfazer $S \to u \to p^* \to T$ e executar SPFA residual calcula exatamente a margem de ciclos alternantes $\Delta_u = \mathrm{OPT}(E \setminus \{(u,p^*)\}) - \mathrm{OPT}(E) \ge 0$, disparando \texttt{AMBIGUOUS\_BAT\_MAPPING} quando $\Delta_u < \Delta_{\min}$. Acima de \texttt{8192} n\'{o}s, o janelamento opera como \texttt{HEURISTIC\_WINDOWED}.
+\textbf{Proposi\c{c}\~{a}o 3 (\texttt{P3} --- Margem Residual \texttt{SSAP/MCMF}):} Em componente \'{u}nica $n \le 8192$~\cite{R04,R05,R06}, desfazer $S \to u \to p^* \to T$ e executar SPFA residual calcula exatamente a margem de ciclos alternantes $\Delta_u = \mathrm{OPT}(E \setminus \{(u,p^*)\}) - \mathrm{OPT}(E) \ge 0$, disparando \texttt{AMBIGUOUS\_BAT\_MAPPING} quando $\Delta_u < \Delta_{\min}$. Acima de \texttt{8192} n\'{o}s, o motor opera como \texttt{HEURISTIC\_WINDOWED}. \emph{Guarda \texttt{E1} declarada (\texttt{L14070}):} a \texttt{v3.0.6} condiciona a propaga\c{c}\~{a}o de ambiguidade a \texttt{bBytes < 33554432L || pureGptFallbackMcmf}, silenciando esse ramo em blocos \texttt{32 MiB} sob \texttt{ext4}/\texttt{NTFS} (fechamento em \texttt{M-FUT-2}).
 
-\textbf{Proposi\c{c}\~{a}o 4 (\texttt{P4} --- Cirurgia Transacional \texttt{regf}):} Mutar colmeias \texttt{regf}~\cite{R25} somente com \texttt{seq1 == seq2} preservados, \texttt{cbData} invariante, backup \texttt{DPAPI} e rec\'{a}lculo at\^{o}mico do checksum \texttt{XOR-32} (\texttt{508 B}) garante zero corrup\c{c}\~{a}o de colmeias sujas e zero deslocamento em \texttt{hbin}.
+\textbf{Proposi\c{c}\~{a}o 4 (\texttt{P4} --- Cirurgia Transacional \texttt{regf}):} Mutar colmeias \texttt{regf}~\cite{R25} somente com \texttt{seq1 == seq2} preservados, \texttt{cbData} invariante, backup \texttt{DPAPI} e rec\'{a}lculo at\^{o}mico do checksum \texttt{XOR-32} (\texttt{508 B}) garante zero corrup\c{c}\~{a}o de colmeias sujas e zero deslocamento em \texttt{hbin}. \emph{Escopo condicional \texttt{E1}:} ramos auxiliares de realoca\c{c}\~{a}o em \texttt{softwareHive} (\texttt{L5851--5898}), zeragem de \texttt{cbData} em \texttt{IFEO} (\texttt{L5936}) e edi\c{c}\~{a}o de subchaves \texttt{lf/lh/ri} em \texttt{bcdHive} (\texttt{L6000--6010}) situam-se fora da premissa de \texttt{cbData} invariante verificada em \texttt{samHive} na bateria \texttt{B5}.
 
-\section{Resultados Emp\'{\i}ricos (\texttt{B1}--\texttt{B6}) e Roteiro (\texttt{M-FUT-1}--\texttt{M-FUT-6})}
+\section{Estat\'{\i}stica Inteira Exata (\texttt{B1}--\texttt{B6}) e Extens\~{o}es de Campo}
+
+Todos os testes estat\'{\i}sticos da \texttt{v2.0} executam em aritm\'{e}tica inteira exata (\texttt{math.comb} + \texttt{Fraction}, zero toler\^{a}ncia float), verificados via \texttt{compute\_stats.py --self-test} e \texttt{reproduce\_verify.py} sobre \texttt{b1\_b6\_results.json}. Na \texttt{v1.0}, a condi\c{c}\~{a}o float \texttt{px <= p\_obs + 1e-12} inclu\'{\i}a erroneamente 28 tabelas extras na cauda de \texttt{B4}, inflando Fisher \texttt{p\_raw} para \texttt{1,223e-13}; a elimina\c{c}\~{a}o da toler\^{a}ncia restaura o valor racional exato $2/\binom{120}{60} = 2{,}070 \times 10^{-35}$.
+
+Como Bastion e cada \emph{baseline} avaliam as mesmas inst\^{a}ncias sint\'{e}ticas, a \textbf{an\'{a}lise confirmat\'{o}ria prim\'{a}ria} ($m=5$, Holm--Bonferroni, $\alpha=0{,}05$) adota o \textbf{teste exato pareado de McNemar bilateral} sobre pares discordantes $(b,c)$ com unidade conservadora $N_{\mathrm{eff}} = 30$ pares acoplados em \texttt{B4} (Tabela~\ref{tab:holm}). O teste exato de Fisher bilateral figura explicitamente como \textbf{an\'{a}lise secund\'{a}ria/descritiva}, nunca como evid\^{e}ncia independente dos 30 pares. Todos os ICs Clopper--Pearson e Wilson na Tabela~\ref{tab:b1b6} s\~{a}o \textbf{bilaterais 95\%}: certificar taxa \texttt{< 1\%} com \texttt{0} falhas distingue o limite unilateral 95\% ($n \ge 299$, Regra de Tr\^{e}s $\approx 300$) dos limites bilaterais 95\% ($n \ge 368$ Clopper--Pearson / $n \ge 381$ Wilson).
 
 \begin{table*}[t]
 \centering
-\caption{S\'{\i}ntese das Baterias Emp\'{\i}ricas Reprodut\'{\i}veis \texttt{B1}--\texttt{B6} (\texttt{seed=20261122}, \texttt{os.tmpdir()}).}
+\caption{S\'{\i}ntese das Baterias Emp\'{\i}ricas Reprodut\'{\i}veis \texttt{B1}--\texttt{B6} (\texttt{seed=20261122}, \texttt{<OS\_TMPDIR>}, ICs Bilaterais 95\%).}
+\label{tab:b1b6}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}c l Y Y c@{}}
 \toprule
-\textbf{ID} & \textbf{Alvo} & \textbf{Resultado Medido} & \textbf{IC 95\% / Holm--Bonferroni} & \textbf{Veredito} \\
+\textbf{ID} & \textbf{Alvo} & \textbf{Resultado Medido (\texttt{b1\_b6\_results.json})} & \textbf{Estat\'{\i}stica Exata (IC 95\% Bilateral / McNemar Prim.)} & \textbf{Veredito} \\
 \midrule
-\texttt{B1} & \texttt{O\_GF2} & \texttt{0/10.000} (\texttt{ext4} e \texttt{iSCSI}); speedup \texttt{168,73x} & \texttt{CP [0, 0,00037]}; boot \texttt{[144,58x, 193,88x]} & \textbf{PASS} \\
-\texttt{B2} & Passagem \'{U}nica & \texttt{1L/1E}, \texttt{ZeroSeekBack}, WS \texttt{260--269 MiB}, log trunc.\ rej. & Reconciliado c/ \texttt{221,18 MiB} anal\'{\i}tico \texttt{100 GiB} & \textbf{PASS} \\
-\texttt{B3} & 4-Vias / Multi-FS & \texttt{0/200} erros \texttt{ext4}; \texttt{F1=1,000} (\texttt{TP=60, TN=40, 0/25} FP JSON) & \texttt{p\_holm=7,91e-14} (\texttt{MagicCarver}), \texttt{2,21e-10} & \textbf{PASS} \\
-\texttt{B4} & \texttt{MCMF} $\Delta$ & \texttt{0/60} FAR em empates; ciclo alternante pego; \texttt{0/100} FP aleat. & \texttt{Wilson [0, 0,0602]} ($\le 6,02\%$); \texttt{p\_holm=4,89e-13} & \textbf{PASS} \\
-\texttt{B5} & \texttt{regf} / Pr\'{e}-FS & \texttt{20/20} limpas, \texttt{20/20} sujas vet., \texttt{30/30} Pr\'{e}-FS, \texttt{0/20} FP ELF & \texttt{p\_holm=4,35e-11} & \textbf{PASS} \\
-\texttt{B6} & Cross-OS $N=30$ & \texttt{30/30} \texttt{osFamily}/Pr\'{e}-FS; \texttt{25/30} \texttt{HardVetoes} (Cen.\ 2) & \texttt{CP [0,6528, 0,9436]}, $\kappa=0,6667$ & \textbf{Parcial ($H_6$)} \\
+\texttt{B1} & \texttt{O\_GF2} & \texttt{0/10.000} (\texttt{ext4} e \texttt{iSCSI}); speedup \texttt{168,73x} (raz\~{a}o de m\'{e}dias) & \texttt{CP [0,0000; 0,00037]}; boot \texttt{[144,58x; 193,88x]} & \textbf{PASS} \\
+\texttt{B2} & Passagem \'{U}nica & \texttt{1L/1E}, \texttt{ZeroSeekBack}, WS \texttt{260,32--269,34 MiB}, log trunc.\ rej. & Reconciliado c/ \texttt{221,18 MiB} anal\'{\i}tico \texttt{100 GiB} & \textbf{PASS} \\
+\texttt{B3} & 4-Vias / Multi-FS & \texttt{0/200} erros \texttt{ext4}; \texttt{F1=1,000} (\texttt{TP=60, TN=40, 0/25} FP JSON) & \texttt{CP [0,0000; 0,0183]}; McNemar \texttt{p\_holm=2,384e-07} & \textbf{PASS} \\
+\texttt{B4} & \texttt{MCMF} $\Delta$ & \texttt{0/60} FAR (30 pares); ciclo alt.\ pego; \texttt{0/100} FP aleat. & $N_{\mathrm{eff}}=30$: McNemar \texttt{p\_holm=9,313e-09}, \texttt{Wilson [0; 0,1135]}, \texttt{CP [0; 0,1157]} ($N=60$ \texttt{Wilson [0; 0,0602]}) & \textbf{PASS} \\
+\texttt{B5} & \texttt{regf} / Pr\'{e}-FS & \texttt{20/20} limpas, \texttt{20/20} sujas vet., \texttt{30/30} Pr\'{e}-FS, \texttt{0/20} FP ELF & Limpas \texttt{CP [0,8316; 1]}; McNemar \texttt{p\_holm=3,815e-06} & \textbf{PASS} \\
+\texttt{B6} & Cross-OS $N=30$ & \texttt{30/30} \texttt{osFamily}/Pr\'{e}-FS; \texttt{25/30} \texttt{HardVetoes} (Cen.\ 2) & \texttt{CP [0,6528; 0,9436]}, $\kappa=0{,}6667$ & \textbf{Parcial ($H_6$)} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-O roteiro \texttt{v3.1+} compreende \texttt{M-FUT-1} (propaga\c{c}\~{a}o \texttt{INDETERMINATE} em \texttt{L10747}), \texttt{M-FUT-2} (unifica\c{c}\~{a}o \texttt{AMBIGUOUS\_BAT\_MAPPING} entre C\#/PS e Python), \texttt{M-FUT-3} (vetores externos \texttt{e2fsprogs} e escala real \texttt{100 GiB}), \texttt{M-FUT-4} (sinaliza\c{c}\~{a}o expl\'{\i}cita de corte inter-janelas), \texttt{M-FUT-5} (inje\c{c}\~{a}o de falhas de crash e \texttt{ReFS}/\texttt{Btrfs}) e \texttt{M-FUT-6} (alerta \texttt{hiberfil.sys} / *Fast Startup*).
+\begin{table*}[t]
+\centering
+\caption{Fam\'{\i}lia Holm--Bonferroni em Aritm\'{e}tica Inteira Exata ($m=5, \alpha=0{,}05$): McNemar Pareado Prim\'{a}rio vs.\ Fisher Secund\'{a}rio.}
+\label{tab:holm}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c Y c c c Y@{}}
+\toprule
+\textbf{Rank} & \textbf{Compara\c{c}\~{a}o (\texttt{B3}--\texttt{B5})} & \textbf{Disc.\ $(b,c)$} & \textbf{McNemar $p_{\mathrm{raw}}$} & \textbf{McNemar $p_{\mathrm{holm}}$} & \textbf{Fisher Secund\'{a}rio/Descritivo ($2\times 2$ / $p_{\mathrm{raw}}$ / $p_{\mathrm{holm}}$)} \\
+\midrule
+1 & \texttt{B4}: \texttt{O\_MCMF} vs.\ \texttt{Greedy} (FAR) & \texttt{(0, 30)} ($N_{\mathrm{eff}}=30$) & \texttt{1,863e-09} & \textbf{\texttt{9,313e-09}} ($\times 5$) & \texttt{[[0,60],[60,0]]}, \texttt{2,070e-35}, \texttt{1,035e-34} (Rank 1, $\times 5$) \\
+2 & \texttt{B3}: Bastion vs.\ \texttt{MagicCarver} (JSON) & \texttt{(0, 25)} & \texttt{5,960e-08} & \textbf{\texttt{2,384e-07}} ($\times 4$) & \texttt{[[0,25],[25,0]]}, \texttt{1,582e-14}, \texttt{6,329e-14} (Rank 2, $\times 4$) \\
+3 & \texttt{B3}: Bastion vs.\ \texttt{EntropyOnly} ($N=40$) & \texttt{(0, 25)} & \texttt{5,960e-08} & \textbf{\texttt{2,384e-07}} ($\times 3$ max) & \texttt{[[0,40],[25,15]]}, \texttt{2,214e-10}, \texttt{2,214e-10} (Rank 5, $\times 1$) \\
+4 & \texttt{B5}: \texttt{O\_Surg} vs.\ \texttt{Blind} (\texttt{regf} sujas) & \texttt{(0, 20)} & \texttt{1,907e-06} & \textbf{\texttt{3,815e-06}} ($\times 2$) & \texttt{[[20,0],[0,20]]}, \texttt{1,451e-11}, \texttt{4,353e-11} (Rank 3, $\times 3$) \\
+5 & \texttt{B5}: Pr\'{e}-FS vs.\ \texttt{Blind} (ELF Texto FP) & \texttt{(0, 20)} & \texttt{1,907e-06} & \textbf{\texttt{3,815e-06}} ($\times 1$ max) & \texttt{[[0,20],[20,0]]}, \texttt{1,451e-11}, \texttt{4,353e-11} (Rank 4, $\times 2$ max) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
-\section{Conclus\~{a}o e Declara\c{c}\~{a}o CRediT Adaptada (COPE / ACM / IEEE)}
+\subsection{Extens\~{o}es de Campo Anonimizadas (\texttt{E2}, \texttt{SINGLE-SITE / N=1})}
+\label{sec:campo}
+A aplica\c{c}\~{a}o de $\mathcal{E}_{\mathrm{Rec}}$ em uma opera\c{c}\~{a}o real completa de recupera\c{c}\~{a}o p\'{o}s-ransomware multi-sistema (anonimizada com zero identificadores de empresa, host, rede ou data granular) validou existencialmente cinco extens\~{o}es incorporadas at\'{e} \texttt{v3.4.0}:
+(1)~\textbf{Operador Pr\'{e}-Cont\^{e}iner de Linhagem ($O_{\mathrm{Lin}}$):} prova qu\'{a}drupla (identidade de SO, UUID de FS, \'{u}ltimo timestamp de log/SGBD e \^{a}ncora l\'{o}gica), \texttt{IsReadOnly=True} em LUNs offline, veto a muta\c{c}\~{a}o de pai com \texttt{.avhdx} dependente, rejei\c{c}\~{a}o de clones defasados ou com cifragem dupla (\texttt{2X}) e \texttt{FIXED\_VHD\_DYNAMIC\_SOLVER\_FORBIDDEN};
+(2)~\textbf{Veto Absoluto a Utilit\'{a}rios Destrutivos:} proibi\c{c}\~{a}o formal de \texttt{chkdsk /f}, \texttt{SpotFix}, \texttt{fsck.ext4 -y} e \texttt{xfs\_repair} em origens no n\'{u}cleo de $I_{R1}$/$\mathcal{G}_{\mathrm{veto}}$;
+(3)~\textbf{P\'{a}ginas SGBD + Redund\^{a}ncia \texttt{Lucene 9} + \texttt{initdb} Virgem:} resolu\c{c}\~{a}o de \emph{VBlock swaps} de \texttt{32 MiB} via cabe\c{c}alhos nativos (\texttt{InnoDB} \texttt{space\_id}/\texttt{page\_no}/\texttt{LSN}, \texttt{PostgreSQL} \texttt{xlp\_sysid}/\texttt{t\_ctid}, \texttt{SQL Server} \texttt{m\_pageId}/\texttt{m\_objId}), aproveitamento trans-camada de segmentos \texttt{Lucene 9} (\texttt{.cfs}/\texttt{.si}), proibi\c{c}\~{a}o de promover datadir remendado (\texttt{zero\_damaged\_pages}/\texttt{innodb\_force\_recovery}) e exig\^{e}ncia de \texttt{initdb} virgem + port\~{a}o l\'{o}gico (\texttt{pg\_dump}/\texttt{mysqldump}/\texttt{DBCC CHECKDB}, \texttt{0} erros FK);
+(4)~\textbf{Paridade Cir\'{u}rgica de Hives Windows ($O_{\mathrm{Surg}}$ Estendido):} preserva\c{c}\~{a}o de \texttt{Service SIDs} (\texttt{netprofm}, \texttt{NlaSvc}, \texttt{sppsvc}, \texttt{TrustedInstaller}), symlinks \texttt{REG\_LINK} (\texttt{Wow6432Node}), \texttt{CBS\textbackslash{}Packages}, \texttt{NTUSER.DAT} de servi\c{c}o, neutraliza\c{c}\~{a}o \texttt{Start=4} de AV \'{o}rf\~{a}o, auditoria \texttt{BAD\_MZ} + \texttt{SHA-256} em DLLs e varredura \emph{file-infector} (\texttt{exefile}); e
+(5)~\textbf{Drenagem em Storage Degradada ($I_{R2}$):} fila sequencial \texttt{1-a-1} com \emph{watchdog} \texttt{< 15 ms} em frotas multi-VM ($N \sim O(10)$, sobreviv\^{e}ncia \texttt{100\%} sem reboot).
 
-$\mathcal{E}_{\mathrm{Rec}}$ une acelera\c{c}\~{a}o \texttt{GF(2)}, passagem \'{u}nica em RAM limitada, contabilidade 4-vias, veto \texttt{MCMF} residual e portas \texttt{regf}/Pr\'{e}-FS documentando abertamente \texttt{M-FUT-1} e \texttt{M-FUT-2}. Conforme COPE, ACM e IEEE, \textbf{Caio Gon\c{c}alves} figura como \textbf{\'{u}nico autor formal}, apoiado por rodadas n\~{a}o-autorais de revis\~{a}o adversarial e scripts determin\'{\i}sticos de benchmark.
+\section{Escopo Demonstrado, Roteiro e Declara\c{c}\~{a}o CRediT}
+
+\noindent\fcolorbox{black!40}{gray!6}{%
+\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+\textbf{O Que Foi Demonstrado vs.\ O Que N\~{a}o Foi Demonstrado (\texttt{v2.0}):}\\
+\textbf{Demonstrado:} provas formais \texttt{T1}, \texttt{T2} escopado, \texttt{P3} ($n \le 8192$) e \texttt{P4}; baterias sint\'{e}ticas \texttt{B1}--\texttt{B6} em aritm\'{e}tica inteira exata via pacote p\'{u}blico \texttt{compute\_stats.py} + \texttt{b1\_b6\_results.json} + \texttt{reproduce\_verify.py}; e evid\^{e}ncia existencial de campo anonimizada (\texttt{E2}, \texttt{SINGLE-SITE / N=1}) fundamentando as cinco extens\~{o}es de \S\ref{sec:campo}.\\
+\textbf{N\~{a}o Demonstrado:} testes externos com \texttt{e2fsprogs}/SleuthKit ou imagens f\'{\i}sicas \texttt{>= 100 GiB} (\texttt{M-FUT-3}); paridade total $H_6$ (\texttt{B6} \texttt{25/30}, $\kappa=0{,}6667$, \texttt{M-FUT-2}); \emph{soundness} incondicional em \texttt{eh\_depth > 0} na \texttt{v3.0.6} (\texttt{L10747}, \texttt{M-FUT-1}); testes automatizados em \texttt{softwareHive}/\texttt{IFEO}/\texttt{bcdHive}; ou auditoria p\'{u}blica do c\'{o}digo privado dos execut\'{a}veis de resgate (\texttt{[E1-INTERNAL-CI]}).
+}}
+
+\vspace{0.5em}
+O roteiro \texttt{v3.1+} compreende \texttt{M-FUT-1} (propaga\c{c}\~{a}o \texttt{INDETERMINATE} em \texttt{L10747}), \texttt{M-FUT-2} (unifica\c{c}\~{a}o \texttt{AMBIGUOUS\_BAT\_MAPPING} e fechamento da guarda \texttt{L14070} em \texttt{32 MiB}), \texttt{M-FUT-3} (vetores externos \texttt{e2fsprogs} e escala real \texttt{>= 100 GiB}), \texttt{M-FUT-4} (sinaliza\c{c}\~{a}o expl\'{\i}cita de corte inter-janelas), \texttt{M-FUT-5} (inje\c{c}\~{a}o de falhas de crash e \texttt{ReFS}/\texttt{Btrfs}) e \texttt{M-FUT-6} (alerta \texttt{hiberfil.sys} / \emph{Fast Startup}).
+
+Conforme as pol\'{\i}ticas de autoria do COPE, ACM e IEEE, \textbf{Caio Gon\c{c}alves} figura como \textbf{\'{u}nico autor formal}, respons\'{a}vel pela conceitua\c{c}\~{a}o, metodologia, supervis\~{a}o, valida\c{c}\~{a}o e reda\c{c}\~{a}o final, apoiado por rodadas n\~{a}o-autorais de revis\~{a}o adversarial e scripts determin\'{\i}sticos de verifica\c{c}\~{a}o.
 
 \bibliographystyle{unsrt}
 \bibliography{references}

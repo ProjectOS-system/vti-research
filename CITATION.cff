@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use or reference these publications, please cite the corresponding VTI Research Technical Report DOI below."
-title: "VTI Research — Scientific Publications on Cognitive Harness Engineering, Bitemporal Agentic Memory, Zero-Trust Multi-Agent Security, Fail-Bounded Cyber Resilience, and Single-Pass [MS-VHDX] Forensics"
+title: "VTI Research — Scientific Publications on Cognitive Harness Engineering, Bitemporal Agentic Memory, Zero-Trust Multi-Agent Security, Fail-Bounded Cyber Resilience, Single-Pass [MS-VHDX] Forensics, and Verifiable Cross-Plane Evidence-to-Action Governance"
 authors:
   - family-names: "Gonçalves"
     given-names: "Caio"
     affiliation: "VTI Research (VTI, Brazil)"
-version: "1.2.0"
-date-released: "2026-11-22"
+version: "1.3.0"
+date-released: "2026-11-30"
 license: "CC-BY-4.0"
 url: "https://projectos-system.github.io/vti-research/"
 repository-code: "https://github.com/ProjectOS-system/vti-research"
@@ -21,8 +21,11 @@ identifiers:
     value: "10.5281/zenodo.24290286"
     description: "VTI-RES-2026-03: Zero-Trust Multi-Agent Security & Blast-Radius Containment"
   - type: doi
-    value: "10.5281/zenodo.24452820"
-    description: "VTI-RES-2026-04 (v3.0, Concept DOI 10.5281/zenodo.24406145): Asymmetrically Bounded Cyber Resilience, Zero-Inbound Containment & Non-TCB Cognitive Triage (Bastion OS v1.3.0)"
+    value: "10.5281/zenodo.24688417"
+    description: "VTI-RES-2026-04 (v4.0, Concept DOI 10.5281/zenodo.24406145): Asymmetrically Bounded Cyber Resilience, Zero-Inbound Containment & Non-TCB Cognitive Triage (Bastion OS v1.3.0-v1.8.3)"
   - type: doi
-    value: "10.5281/zenodo.24452824"
-    description: "VTI-RES-2026-05 (v1.0): Single-Pass Bounded-Memory Forensic Reconstruction of Multi-OS [MS-VHDX] Virtual Disks Under Intermittent Encryption"
+    value: "10.5281/zenodo.24688422"
+    description: "VTI-RES-2026-05 (v2.0, Concept DOI 10.5281/zenodo.24452823): Single-Pass Bounded-Memory Forensic Reconstruction of Multi-OS [MS-VHDX] Virtual Disks Under Intermittent Encryption"
+  - type: doi
+    value: "10.5281/zenodo.24688424"
+    description: "VTI-RES-2026-06 (v2.0): Verifiable Cross-Plane Evidence-to-Action Governance and Continuous Security Learning in Agentic Platforms"

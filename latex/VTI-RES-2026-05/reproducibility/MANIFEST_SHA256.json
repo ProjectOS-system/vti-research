@@ -1,0 +1,26 @@
+{
+  "bundle": "VTI-RES-2026-05-v2.0-reproducibility",
+  "license": "CC-BY-4.0",
+  "files": {
+    "compute_stats.py": {
+      "bytes": 9994,
+      "sha256": "1e9d4234d8f73524bcd0c2744817100522937bab7dd2761a64b668ac76e13d26"
+    },
+    "b1_b6_results.json": {
+      "bytes": 37837,
+      "sha256": "543246f60a2d18a7020a52f0f95255d5e3f324a70d9f7a080ec6c4942bfc95fe"
+    },
+    "REPRODUCING.md": {
+      "bytes": 3020,
+      "sha256": "c88ad481026217745f0d96816bb1f02b1f497c3ae4082e1ebb8895dfe84e9bed"
+    },
+    "reproduce_verify.py": {
+      "bytes": 5129,
+      "sha256": "6397dd5b668c18fa7ce412dd87e8d82ffc360ec00a9972a00c97363b6898ee25"
+    },
+    "LICENSE": {
+      "bytes": 732,
+      "sha256": "4a7f0b2dfb4dff38de56ed677f6a8bc10020c38576d2711cae5c57258ed3e955"
+    }
+  }
+}

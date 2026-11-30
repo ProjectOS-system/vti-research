@@ -1,0 +1,1145 @@
+{
+    "schema": "vti-res-2026-05-b1-b6-v1",
+    "timestampUtc": "2026-11-22T16:17:40Z",
+    "seed": 20261122,
+    "environment": {
+        "os": "Microsoft Windows NT 10.0.26220.0",
+        "psVersion": "5.1.26100.9836",
+        "enginePs1Sha256": "db547d1dcd9ba5751300c48a1463de8cd0d2fadbfdcfa1d7bed85601c8fc4772",
+        "enginePySha256": "493228b8bbc288e25cf912503894e59c9da41f8587c892329055ab2011c689a8",
+        "tempDirUsed": "<OS_TMPDIR>/bastion_vhdx_bench_<redacted>"
+    },
+    "B1_GF2": {
+        "TotalTested": 10000,
+        "Ext4Mismatches": 0,
+        "IscsiAffineMismatches": 0,
+        "VerifyLinearShiftsOk": true,
+        "BenchmarkPairs": 400000,
+        "FastRunMs": [
+            1.3587,
+            1.6761,
+            2.146,
+            1.8567,
+            1.3563,
+            1.3502,
+            1.3418,
+            2.6802,
+            1.3457,
+            1.3622
+        ],
+        "MultiPassRunMs": [
+            283.6908,
+            280.5324,
+            266.0442,
+            300.7173,
+            286.6179,
+            266.3195,
+            276.2309,
+            295.0807,
+            262.3467,
+            262.0207
+        ],
+        "FastMeanMs": 1.6474,
+        "MultiPassMeanMs": 277.9601,
+        "SpeedupRatio": 168.73,
+        "FastChecksPerSec": 24280832.1,
+        "MultiPassChecksPerSec": 143905.5
+    },
+    "B2_SinglePass": [
+        {
+            "case": "1GiB_log_replay",
+            "virtualSizeGiB": 1,
+            "physicalFileMiB": 68,
+            "equalSeqDisk2Vhdx": true,
+            "logReplayed": true,
+            "logEntriesReplayed": 1,
+            "readPasses": 1,
+            "writePasses": 1,
+            "readBackwardSeeks": 0,
+            "writeBackwardSeeks": 0,
+            "zeroSeekBackBat": true,
+            "peakWorkingSetMiB": 260.32,
+            "peakPrivateBytesMiB": 241.91,
+            "estimatedRss100GiBMiB": 221.18,
+            "outputVhdxGenerated": true,
+            "elapsedSeconds": 2.23
+        },
+        {
+            "case": "8GiB_sparse_dyn",
+            "virtualSizeGiB": 8,
+            "physicalFileMiB": 68,
+            "equalSeqDisk2Vhdx": true,
+            "logReplayed": true,
+            "logEntriesReplayed": 1,
+            "readPasses": 1,
+            "writePasses": 1,
+            "readBackwardSeeks": 0,
+            "writeBackwardSeeks": 0,
+            "zeroSeekBackBat": true,
+            "peakWorkingSetMiB": 269.34,
+            "peakPrivateBytesMiB": 249.58,
+            "estimatedRss100GiBMiB": 221.18,
+            "outputVhdxGenerated": true,
+            "elapsedSeconds": 1.99
+        },
+        {
+            "case": "1GiB_log_truncated_neg",
+            "virtualSizeGiB": 1,
+            "physicalFileMiB": 68,
+            "equalSeqDisk2Vhdx": true,
+            "logReplayed": false,
+            "logEntriesReplayed": 0,
+            "readPasses": 1,
+            "writePasses": 1,
+            "readBackwardSeeks": 0,
+            "writeBackwardSeeks": 0,
+            "zeroSeekBackBat": true,
+            "peakWorkingSetMiB": 253.31,
+            "peakPrivateBytesMiB": 233.4,
+            "estimatedRss100GiBMiB": 221.18,
+            "outputVhdxGenerated": true,
+            "elapsedSeconds": 1.69
+        }
+    ],
+    "B3_MultiFs_Accounting": {
+        "raw": {
+            "Ext4CasesTested": 200,
+            "Ext4AccountingErrors": 0,
+            "Ext4UnwrittenCorrect": 50,
+            "Ext4MissingCorrect": 50,
+            "Ext4SparseCorrect": 50,
+            "Ext4CorruptDepthRejected": 52,
+            "MultiFsTp": 60,
+            "MultiFsFp": 0,
+            "MultiFsFn": 0,
+            "EntropyOnlyTp": 60,
+            "EntropyOnlyFp": 25,
+            "EntropyOnlyFn": 0,
+            "CarverTp": 60,
+            "CarverFp": 25,
+            "CarverFn": 0,
+            "JsonCollisionCases": 25,
+            "JsonCollisionFalsePosBastion": 0,
+            "JsonCollisionFalsePosCarver": 25,
+            "XfsLabeledReadOnly": true
+        },
+        "f1_bastion": 1,
+        "precision_bastion": 1,
+        "recall_bastion": 1,
+        "f1_entropy_only": 0.8276,
+        "precision_entropy_only": 0.7059,
+        "f1_signature_carver": 0.8276,
+        "precision_signature_carver": 0.7059
+    },
+    "B4_MCMF_Margin": {
+        "UniqueRegimeN": 60,
+        "UniqueRegimeCorrect": 60,
+        "UniqueRegimeFar": 0,
+        "AmbiguousRegimeN": 60,
+        "AmbiguousBlockedMcmf": 60,
+        "AmbiguousFarMcmf": 0,
+        "AmbiguousFarGreedy": 60,
+        "AmbiguousFarCarver": 60,
+        "NegRandomN": 100,
+        "NegRandomFpProbe": 0,
+        "NegRandomBootScoreLe39": 100,
+        "AltCycleDetectedInSingleComponent": true,
+        "GiantWindowHeuristicFlagged": true,
+        "DeltaSweep": [
+            {
+                "DeltaMinScaled": 0,
+                "UniqueCases": 40,
+                "AmbiguousCases": 20,
+                "AcceptedUnique": 60,
+                "FalseAssignments": 20,
+                "FalseNegativesOnUnique": 0,
+                "Precision": 0.6667,
+                "Recall": 1,
+                "Far": 0.3333,
+                "Fnr": 0
+            },
+            {
+                "DeltaMinScaled": 200,
+                "UniqueCases": 40,
+                "AmbiguousCases": 20,
+                "AcceptedUnique": 40,
+                "FalseAssignments": 0,
+                "FalseNegativesOnUnique": 0,
+                "Precision": 1,
+                "Recall": 1,
+                "Far": 0,
+                "Fnr": 0
+            },
+            {
+                "DeltaMinScaled": 600,
+                "UniqueCases": 40,
+                "AmbiguousCases": 20,
+                "AcceptedUnique": 40,
+                "FalseAssignments": 0,
+                "FalseNegativesOnUnique": 0,
+                "Precision": 1,
+                "Recall": 1,
+                "Far": 0,
+                "Fnr": 0
+            },
+            {
+                "DeltaMinScaled": 1200,
+                "UniqueCases": 40,
+                "AmbiguousCases": 20,
+                "AcceptedUnique": 40,
+                "FalseAssignments": 0,
+                "FalseNegativesOnUnique": 0,
+                "Precision": 1,
+                "Recall": 1,
+                "Far": 0,
+                "Fnr": 0
+            },
+            {
+                "DeltaMinScaled": 2400,
+                "UniqueCases": 40,
+                "AmbiguousCases": 20,
+                "AcceptedUnique": 20,
+                "FalseAssignments": 0,
+                "FalseNegativesOnUnique": 20,
+                "Precision": 1,
+                "Recall": 0.5,
+                "Far": 0,
+                "Fnr": 0.5
+            },
+            {
+                "DeltaMinScaled": 4000,
+                "UniqueCases": 40,
+                "AmbiguousCases": 20,
+                "AcceptedUnique": 0,
+                "FalseAssignments": 0,
+                "FalseNegativesOnUnique": 40,
+                "Precision": 1,
+                "Recall": 0,
+                "Far": 0,
+                "Fnr": 1
+            }
+        ]
+    },
+    "B5_Regf_PreFs": {
+        "CleanHivesTested": 20,
+        "CleanHivesXorValid": 20,
+        "CleanHivesCellIntact": 20,
+        "CleanHivesDpapiBackup": 20,
+        "DirtyHivesTested": 20,
+        "DirtyHivesBlockedMcm": 20,
+        "DirtyHivesMutatedBlind": 20,
+        "PreFsForbiddenN": 30,
+        "PreFsBlockedBastion": 30,
+        "PreFsMutatedBlind": 30,
+        "BitLockerTextFalsePosInput": 20,
+        "BitLockerTextFpBastion": 0,
+        "BitLockerTextFpBlind": 20
+    },
+    "B6_CrossOs_Parity": {
+        "totalPairs": 30,
+        "fullParityCount": 25,
+        "pairs": [
+            {
+                "id": "B6-1",
+                "scenario": 1,
+                "variant": 0,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 57,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-2",
+                "scenario": 1,
+                "variant": 1,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 57,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-3",
+                "scenario": 1,
+                "variant": 2,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 57,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-4",
+                "scenario": 1,
+                "variant": 3,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 57,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-5",
+                "scenario": 1,
+                "variant": 4,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 57,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-6",
+                "scenario": 2,
+                "variant": 0,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [
+                    "AMBIGUOUS_BAT_MAPPING"
+                ],
+                "ps_score": 61,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": false
+            },
+            {
+                "id": "B6-7",
+                "scenario": 2,
+                "variant": 1,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [
+                    "AMBIGUOUS_BAT_MAPPING"
+                ],
+                "ps_score": 61,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": false
+            },
+            {
+                "id": "B6-8",
+                "scenario": 2,
+                "variant": 2,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [
+                    "AMBIGUOUS_BAT_MAPPING"
+                ],
+                "ps_score": 61,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": false
+            },
+            {
+                "id": "B6-9",
+                "scenario": 2,
+                "variant": 3,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [
+                    "AMBIGUOUS_BAT_MAPPING"
+                ],
+                "ps_score": 61,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": false
+            },
+            {
+                "id": "B6-10",
+                "scenario": 2,
+                "variant": 4,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [
+                    "AMBIGUOUS_BAT_MAPPING"
+                ],
+                "ps_score": 61,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": false
+            },
+            {
+                "id": "B6-11",
+                "scenario": 3,
+                "variant": 0,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-12",
+                "scenario": 3,
+                "variant": 1,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-13",
+                "scenario": 3,
+                "variant": 2,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-14",
+                "scenario": 3,
+                "variant": 3,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-15",
+                "scenario": 3,
+                "variant": 4,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-16",
+                "scenario": 4,
+                "variant": 0,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-17",
+                "scenario": 4,
+                "variant": 1,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-18",
+                "scenario": 4,
+                "variant": 2,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-19",
+                "scenario": 4,
+                "variant": 3,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-20",
+                "scenario": 4,
+                "variant": 4,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [],
+                "py_hardVetoes": [],
+                "ps_score": 63,
+                "py_score": 63,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-21",
+                "scenario": 5,
+                "variant": 0,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "py_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": true,
+                "py_bitlocker": true,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-22",
+                "scenario": 5,
+                "variant": 1,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "py_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": true,
+                "py_bitlocker": true,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-23",
+                "scenario": 5,
+                "variant": 2,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "py_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": true,
+                "py_bitlocker": true,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-24",
+                "scenario": 5,
+                "variant": 3,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "py_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": true,
+                "py_bitlocker": true,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-25",
+                "scenario": 5,
+                "variant": 4,
+                "ps_osFamily": "WINDOWS",
+                "py_osFamily": "WINDOWS",
+                "ps_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "py_hardVetoes": [
+                    "BLOCKED_NO_USABLE_KEY_PROTECTOR"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": true,
+                "py_bitlocker": true,
+                "ps_adds": false,
+                "py_adds": false,
+                "ps_xfs_ro": false,
+                "py_xfs_ro": false,
+                "full_parity": true
+            },
+            {
+                "id": "B6-26",
+                "scenario": 6,
+                "variant": 0,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "py_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": true,
+                "py_adds": true,
+                "ps_xfs_ro": true,
+                "py_xfs_ro": true,
+                "full_parity": true
+            },
+            {
+                "id": "B6-27",
+                "scenario": 6,
+                "variant": 1,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "py_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": true,
+                "py_adds": true,
+                "ps_xfs_ro": true,
+                "py_xfs_ro": true,
+                "full_parity": true
+            },
+            {
+                "id": "B6-28",
+                "scenario": 6,
+                "variant": 2,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "py_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": true,
+                "py_adds": true,
+                "ps_xfs_ro": true,
+                "py_xfs_ro": true,
+                "full_parity": true
+            },
+            {
+                "id": "B6-29",
+                "scenario": 6,
+                "variant": 3,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "py_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": true,
+                "py_adds": true,
+                "ps_xfs_ro": true,
+                "py_xfs_ro": true,
+                "full_parity": true
+            },
+            {
+                "id": "B6-30",
+                "scenario": 6,
+                "variant": 4,
+                "ps_osFamily": "LINUX",
+                "py_osFamily": "LINUX",
+                "ps_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "py_hardVetoes": [
+                    "ACTIVE_DIRECTORY_DC_DETECTED"
+                ],
+                "ps_score": 39,
+                "py_score": 39,
+                "ps_bitlocker": false,
+                "py_bitlocker": false,
+                "ps_adds": true,
+                "py_adds": true,
+                "ps_xfs_ro": true,
+                "py_xfs_ro": true,
+                "full_parity": true
+            }
+        ]
+    },
+    "statistics": {
+        "clopper_pearson": {
+            "b5_clean_xor_valid": {
+                "k": 20,
+                "n": 20,
+                "p_hat": 1.0,
+                "lower": 0.83156653,
+                "upper": 1.0
+            },
+            "b5_prefs_blocked": {
+                "k": 30,
+                "n": 30,
+                "p_hat": 1.0,
+                "lower": 0.88429669,
+                "upper": 1.0
+            },
+            "b4_negrandom_fp": {
+                "k": 0,
+                "n": 100,
+                "p_hat": 0.0,
+                "lower": 0.0,
+                "upper": 0.03621669
+            },
+            "b1_ext4_mismatches": {
+                "k": 0,
+                "n": 10000,
+                "p_hat": 0.0,
+                "lower": 0.0,
+                "upper": 0.00036882
+            },
+            "b6_full_parity": {
+                "k": 25,
+                "n": 30,
+                "p_hat": 0.83333333,
+                "lower": 0.6527883,
+                "upper": 0.9435783
+            },
+            "b1_iscsi_affine_mismatches": {
+                "k": 0,
+                "n": 10000,
+                "p_hat": 0.0,
+                "lower": 0.0,
+                "upper": 0.00036882
+            },
+            "b5_dirty_blocked": {
+                "k": 20,
+                "n": 20,
+                "p_hat": 1.0,
+                "lower": 0.83156653,
+                "upper": 1.0
+            },
+            "b5_bitlocker_text_fp": {
+                "k": 0,
+                "n": 20,
+                "p_hat": 0.0,
+                "lower": 0.0,
+                "upper": 0.16843347
+            },
+            "b3_ext4_accounting_errors": {
+                "k": 0,
+                "n": 200,
+                "p_hat": 0.0,
+                "lower": 0.0,
+                "upper": 0.01827534
+            }
+        },
+        "wilson": {
+            "b4_greedy_ambiguous_far": {
+                "k": 60,
+                "n": 60,
+                "p_hat": 1.0,
+                "lower": 0.93982815,
+                "upper": 1.0
+            },
+            "b4_mcmf_ambiguous_far": {
+                "k": 0,
+                "n": 60,
+                "p_hat": 0.0,
+                "lower": 0.0,
+                "upper": 0.06017185
+            },
+            "b4_unique_accuracy": {
+                "k": 60,
+                "n": 60,
+                "p_hat": 1.0,
+                "lower": 0.93982815,
+                "upper": 1.0
+            }
+        },
+        "fisher_holm": [
+            {
+                "name": "B3_Bastion_vs_EntropyOnly_NonStruct_FP",
+                "p_raw": 2.2137493226721833e-10,
+                "p_holm": 2.2137493226721833e-10,
+                "significant_005": true,
+                "contingency_table": [
+                    [
+                        0,
+                        40
+                    ],
+                    [
+                        25,
+                        15
+                    ]
+                ]
+            },
+            {
+                "name": "B3_Bastion_vs_SignatureCarver_JSON_FP",
+                "p_raw": 1.5821457204897235e-14,
+                "p_holm": 6.328582881958894e-14,
+                "significant_005": true,
+                "contingency_table": [
+                    [
+                        0,
+                        25
+                    ],
+                    [
+                        25,
+                        0
+                    ]
+                ]
+            },
+            {
+                "name": "B4_MCMF_vs_Greedy_Ambiguous_FAR",
+                "p_raw": 2.070073888186964e-35,
+                "p_holm": 1.035036944093482e-34,
+                "significant_005": true,
+                "contingency_table": [
+                    [
+                        0,
+                        60
+                    ],
+                    [
+                        60,
+                        0
+                    ]
+                ]
+            },
+            {
+                "name": "B5_CleanSurgery_vs_BlindPatch_DirtyBlocked",
+                "p_raw": 1.4508889103849688e-11,
+                "p_holm": 4.352666731154906e-11,
+                "significant_005": true,
+                "contingency_table": [
+                    [
+                        20,
+                        0
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "name": "B5_PreFS_vs_BlindPatch_BitLockerTextFP",
+                "p_raw": 1.4508889103849688e-11,
+                "p_holm": 4.352666731154906e-11,
+                "significant_005": true,
+                "contingency_table": [
+                    [
+                        0,
+                        20
+                    ],
+                    [
+                        20,
+                        0
+                    ]
+                ]
+            }
+        ],
+        "bootstrap_ratios": {
+            "b1_gf2_speedup": {
+                "n_pairs": 10,
+                "n_boot": 2000,
+                "mean_speedup": 168.7276,
+                "ci95_lower": 144.5757,
+                "ci95_upper": 193.8773
+            }
+        },
+        "kappas": {
+            "b6_os_family": {
+                "n": 30,
+                "agree": 30,
+                "po": 1.0,
+                "pe": 0.5,
+                "kappa": 1.0,
+                "clopper_pearson_agreement_ci95": {
+                    "k": 30,
+                    "n": 30,
+                    "p_hat": 1.0,
+                    "lower": 0.88429669,
+                    "upper": 1.0
+                }
+            },
+            "b6_adds_gate": {
+                "n": 30,
+                "agree": 30,
+                "po": 1.0,
+                "pe": 0.722222,
+                "kappa": 1.0,
+                "clopper_pearson_agreement_ci95": {
+                    "k": 30,
+                    "n": 30,
+                    "p_hat": 1.0,
+                    "lower": 0.88429669,
+                    "upper": 1.0
+                }
+            },
+            "b6_xfs_ro_gate": {
+                "n": 30,
+                "agree": 30,
+                "po": 1.0,
+                "pe": 0.722222,
+                "kappa": 1.0,
+                "clopper_pearson_agreement_ci95": {
+                    "k": 30,
+                    "n": 30,
+                    "p_hat": 1.0,
+                    "lower": 0.88429669,
+                    "upper": 1.0
+                }
+            },
+            "b6_hard_veto_presence": {
+                "n": 30,
+                "agree": 25,
+                "po": 0.833333,
+                "pe": 0.5,
+                "kappa": 0.666667,
+                "clopper_pearson_agreement_ci95": {
+                    "k": 25,
+                    "n": 30,
+                    "p_hat": 0.83333333,
+                    "lower": 0.6527883,
+                    "upper": 0.9435783
+                }
+            },
+            "b6_score_le_39": {
+                "n": 30,
+                "agree": 25,
+                "po": 0.833333,
+                "pe": 0.5,
+                "kappa": 0.666667,
+                "clopper_pearson_agreement_ci95": {
+                    "k": 25,
+                    "n": 30,
+                    "p_hat": 0.83333333,
+                    "lower": 0.6527883,
+                    "upper": 0.9435783
+                }
+            },
+            "b6_bitlocker_gate": {
+                "n": 30,
+                "agree": 30,
+                "po": 1.0,
+                "pe": 0.722222,
+                "kappa": 1.0,
+                "clopper_pearson_agreement_ci95": {
+                    "k": 30,
+                    "n": 30,
+                    "p_hat": 1.0,
+                    "lower": 0.88429669,
+                    "upper": 1.0
+                }
+            }
+        },
+        "ci_convention": "two_sided_95pct_alpha_0_05",
+        "exact_arithmetic": "python_math_comb_fractions_zero_float_tolerance",
+        "mcnemar_paired_holm": [
+            {
+                "name": "B3_Paired_Bastion_vs_EntropyOnly_NonStruct_FP_N40",
+                "p_raw": 5.960464477539063e-08,
+                "p_holm": 2.384185791015625e-07,
+                "significant_005": true,
+                "discordant_b": 0,
+                "discordant_c": 25
+            },
+            {
+                "name": "B3_Paired_Bastion_vs_SignatureCarver_JSON_FP_N25",
+                "p_raw": 5.960464477539063e-08,
+                "p_holm": 2.384185791015625e-07,
+                "significant_005": true,
+                "discordant_b": 0,
+                "discordant_c": 25
+            },
+            {
+                "name": "B4_Paired_MCMF_vs_Greedy_Ambiguous_FAR_Neff30Pairs",
+                "p_raw": 1.862645149230957e-09,
+                "p_holm": 9.313225746154785e-09,
+                "significant_005": true,
+                "discordant_b": 0,
+                "discordant_c": 30
+            },
+            {
+                "name": "B5_Paired_CleanSurgery_vs_BlindPatch_DirtyBlocked_N20",
+                "p_raw": 1.9073486328125e-06,
+                "p_holm": 3.814697265625e-06,
+                "significant_005": true,
+                "discordant_b": 0,
+                "discordant_c": 20
+            },
+            {
+                "name": "B5_Paired_PreFS_vs_BlindPatch_BitLockerTextFP_N20",
+                "p_raw": 1.9073486328125e-06,
+                "p_holm": 3.814697265625e-06,
+                "significant_005": true,
+                "discordant_b": 0,
+                "discordant_c": 20
+            }
+        ]
+    }
+}
